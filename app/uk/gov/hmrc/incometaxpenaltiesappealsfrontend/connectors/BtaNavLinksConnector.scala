@@ -34,7 +34,7 @@ class BtaNavLinksConnector @Inject()(val http: HttpClientV2,
     implicit val hcwc: HeaderCarrier = hc.copy(extraHeaders = hc.headers(Seq(play.api.http.HeaderNames.COOKIE)))
     logger.debug(s"[BtaNavLinksConnector][getBtaNavLinks] - Requesting NavLinks from BTA")
     http
-      .get(url"${config.btaBaseUrl}/business-account/partial/nav-links")(hcwc)
+      .get(url"${config.btaBaseUrl}/business-account/partial/nav-links")(using hcwc)
       .execute[Option[NavContent]]
   }
 

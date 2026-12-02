@@ -26,7 +26,7 @@
         h2: components.H2,
         link: components.Link
 )
-@(action: Call)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(action: Call)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(Some(titleBuilder(messages("reviewAppeal.start.header"))), backLinkEnabled = false, isAgent = user.isAgent) {
 

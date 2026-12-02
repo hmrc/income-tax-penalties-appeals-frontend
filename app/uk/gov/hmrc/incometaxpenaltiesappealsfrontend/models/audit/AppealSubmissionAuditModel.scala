@@ -27,17 +27,17 @@ case class AppealSubmissionAuditModel(penaltyNumber: String,
                                       caseId: Option[String],
                                       error: Option[String],
                                       correlationId: String,
-                                      appealSubmission: AppealSubmission)(implicit user: CurrentUserRequestWithAnswers[_]) extends AuditModel {
+                                      appealSubmission: AppealSubmission)(implicit user: CurrentUserRequestWithAnswers[?]) extends AuditModel {
 
   override val auditType: String = "UserAppealInfo"
   override val detail: JsValue = user.auditJson ++ Json.obj(
     Seq[Option[(String, JsValueWrapper)]](
       Some("penaltyNumber" -> penaltyNumber),
-      Some("penaltyType" -> Json.toJson(penaltyType)(PenaltyTypeEnum.auditWrites)),
+      Some("penaltyType" -> Json.toJson(penaltyType)(using PenaltyTypeEnum.auditWrites)),
       Some("correlationId" -> correlationId),
-      Some("appealInformation" -> Json.toJson(appealSubmission)(AppealSubmission.auditWrites)),
+      Some("appealInformation" -> Json.toJson(appealSubmission)(using AppealSubmission.auditWrites)),
       caseId.map("caseId" -> _),
       error.map("error" -> _)
-    ).flatten:_*
+    ).flatten*
   )
 }

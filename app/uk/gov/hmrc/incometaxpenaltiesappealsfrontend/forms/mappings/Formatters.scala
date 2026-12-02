@@ -39,9 +39,7 @@ trait Formatters {
 
   private[mappings] def intFormatter(requiredKey: String, nonNumericKey: String, args: Seq[String] = Seq.empty): Formatter[Int] =
     new Formatter[Int] {
-
-      val formattingCharacters = "[\\s,\\(\\)\\/\\.\\\\]"
-
+      
       private val baseFormatter = stringFormatter(requiredKey)
 
       override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Int] =

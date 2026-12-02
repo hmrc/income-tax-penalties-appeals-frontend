@@ -38,8 +38,8 @@ class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matc
   lazy val errorHandler = app.injector.instanceOf[ErrorHandler]
   val bodyParsers = app.injector.instanceOf[BodyParsers.Default]
 
-  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledIndividual[_] => Assertion
-                        ): AuthorisedAndEnrolledIndividual[_] => Future[Result] = testRequest => {
+  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledIndividual[?] => Assertion
+                        ): AuthorisedAndEnrolledIndividual[?] => Future[Result] = testRequest => {
     requestTestCase(testRequest)
     Future.successful(Results.Ok("ALL GOOD"))
   }

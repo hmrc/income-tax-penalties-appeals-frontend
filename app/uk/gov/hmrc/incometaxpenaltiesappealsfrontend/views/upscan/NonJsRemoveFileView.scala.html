@@ -32,7 +32,7 @@
         caption: components.PenaltyCaption
 )
 
-@(form: Form[_], file: UploadedFilesViewModel, postAction: Call)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(form: Form[?], file: UploadedFilesViewModel, postAction: Call)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(pageTitle = Some(titleBuilder(messages("uploadRemoveFile.nonJs.headingAndTitle", file.index), Some(form))), isAgent = request.isAgent) {
 

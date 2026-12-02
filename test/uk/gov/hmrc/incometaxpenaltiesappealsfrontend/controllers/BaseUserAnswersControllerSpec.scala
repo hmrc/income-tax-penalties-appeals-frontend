@@ -56,7 +56,7 @@ class BaseUserAnswersControllerSpec extends AnyWordSpec with should.Matchers wit
 
       "an answer exists" should {
 
-        implicit val user: CurrentUserRequestWithAnswers[_] = CurrentUserRequestWithAnswers(
+        implicit val user: CurrentUserRequestWithAnswers[?] = CurrentUserRequestWithAnswers(
           mtdItId = "123456789",
           nino = testNino,
           userAnswers = UserAnswers("1234").setAnswer(testPage, "foo"),
@@ -75,7 +75,7 @@ class BaseUserAnswersControllerSpec extends AnyWordSpec with should.Matchers wit
 
       "an answer does NOT exist" should {
 
-        implicit val user: CurrentUserRequestWithAnswers[_] = CurrentUserRequestWithAnswers(
+        implicit val user: CurrentUserRequestWithAnswers[?] = CurrentUserRequestWithAnswers(
           mtdItId = "123456789",
           nino = testNino,
           userAnswers = UserAnswers("1234"),

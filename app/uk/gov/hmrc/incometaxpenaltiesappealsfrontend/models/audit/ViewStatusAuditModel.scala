@@ -25,16 +25,16 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.appeals.AppealSubmis
 case class ViewStatusAuditModel(penaltyNumber: String,
                                 penaltyType: PenaltyTypeEnum.Value,
                                 appealSubmission: AppealSubmission,
-                                penaltyData: PenaltyData)(implicit user: CurrentUserRequestWithAnswers[_]) extends AuditModel {
+                                penaltyData: PenaltyData)(implicit user: CurrentUserRequestWithAnswers[?]) extends AuditModel {
 
   override val auditType: String = "UserViewAppealStatus"
   override val detail: JsValue = user.auditJson ++ Json.obj(
     Seq[Option[(String, JsValueWrapper)]](
       Some("penaltyNumber" -> penaltyNumber),
-      Some("penaltyType" -> Json.toJson(penaltyType)(PenaltyTypeEnum.auditWrites)),
+      Some("penaltyType" -> Json.toJson(penaltyType)(using PenaltyTypeEnum.auditWrites)),
       Some("appealDateTime" -> appealSubmission.dateOfAppeal),
       Some("isMultipleAppeal" -> penaltyData.multiplePenaltiesData.isDefined),
-      Some("appealInformation" -> Json.toJson(appealSubmission)(AppealSubmission.auditWrites))
-    ).flatten:_*
+      Some("appealInformation" -> Json.toJson(appealSubmission)(using AppealSubmission.auditWrites))
+    ).flatten*
   )
 }

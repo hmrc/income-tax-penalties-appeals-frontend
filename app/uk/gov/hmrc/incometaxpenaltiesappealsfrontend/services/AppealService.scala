@@ -52,7 +52,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
         logger.warn(s"[AppealService][validatePenaltyIdForEnrolmentKey] - Found no appeal data for penalty ID: $penaltyId")
         None
       case Some(json) =>
-        val parsedAppealDataModel = Json.fromJson(json)(AppealData.format)
+        val parsedAppealDataModel = Json.fromJson(json)(using AppealData.format)
         parsedAppealDataModel.fold(
           failure => {
             logger.warn(s"[AppealService][validatePenaltyIdForEnrolmentKey] - Failed to parse to model with error(s): $failure")
@@ -76,7 +76,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
   }
 
 
-  def submitAppeal(reasonableExcuse: ReasonableExcuse)(implicit request: CurrentUserRequestWithAnswers[_], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
+  def submitAppeal(reasonableExcuse: ReasonableExcuse)(implicit request: CurrentUserRequestWithAnswers[?], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
     val files = if(reasonableExcuse == Other) upscanService.getAllReadyFiles(request.journeyId) else Future.successful(Seq.empty)
     files.flatMap { uploadedFiles =>
       if (request.penaltyData.appealData.`type` != PenaltyTypeEnum.Late_Submission && request.userAnswers.getAnswer(JointAppealPage).contains(true)) {
@@ -90,7 +90,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
 
   private def singleAppeal(reasonableExcuse: ReasonableExcuse,
                            uploadedFiles: Seq[UploadJourney])
-                          (implicit request: CurrentUserRequestWithAnswers[_], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
+                          (implicit request: CurrentUserRequestWithAnswers[?], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
     val correlationId = idGenerator.generateUUID
     implicit val modelFromRequest: AppealSubmission =
       AppealSubmission.constructModelBasedOnReasonableExcuse(
@@ -121,7 +121,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
   }
 
   private def multipleAppeal(reasonableExcuse: ReasonableExcuse,
-                             uploadedFiles: Seq[UploadJourney])(implicit request: CurrentUserRequestWithAnswers[_], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
+                             uploadedFiles: Seq[UploadJourney])(implicit request: CurrentUserRequestWithAnswers[?], ec: ExecutionContext, hc: HeaderCarrier): Future[Either[SubmissionErrorResponse, SubmissionSuccessResponse]] = {
 
     val firstCorrelationId = idGenerator.generateUUID
     val secondCorrelationId = idGenerator.generateUUID
@@ -167,7 +167,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
 
   private def auditSubmission(response: Either[ErrorResponse, AppealSubmissionResponseModel],
                               penaltyType: PenaltyTypeEnum.Value,
-                              correlationId: String)(implicit modelFromRequest: AppealSubmission, user: CurrentUserRequestWithAnswers[_], hc: HeaderCarrier): Unit =
+                              correlationId: String)(implicit modelFromRequest: AppealSubmission, user: CurrentUserRequestWithAnswers[?], hc: HeaderCarrier): Unit =
     response match {
       case Left(error) =>
         auditService.audit(AppealSubmissionAuditModel(
@@ -192,7 +192,7 @@ class AppealService @Inject()(penaltiesConnector: PenaltiesConnector,
   private def logMultipleAppeal(lpp1Response: Either[ErrorResponse, AppealSubmissionResponseModel],
                                 lpp2Response: Either[ErrorResponse, AppealSubmissionResponseModel],
                                 firstCorrelationId: String,
-                                secondCorrelationId: String)(implicit request: CurrentUserRequestWithAnswers[_]): Unit = {
+                                secondCorrelationId: String)(implicit request: CurrentUserRequestWithAnswers[?]): Unit = {
     logger.debug(s"[AppealService][multipleAppeal] - First penalty was $lpp1Response, second penalty was $lpp2Response")
     val isSuccess = lpp1Response.exists(_.status == OK) && lpp2Response.exists(_.status == OK)
     val logCaseId: Option[String] => String = _.fold("")(id => s"(case ID is $id)")

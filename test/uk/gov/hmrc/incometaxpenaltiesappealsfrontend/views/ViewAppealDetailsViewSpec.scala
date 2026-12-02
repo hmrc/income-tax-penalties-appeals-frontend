@@ -48,7 +48,7 @@ class ViewAppealDetailsViewSpec extends ViewBehaviours with GuiceOneAppPerSuite 
 
       "is a 1st Stage Appeal" should {
 
-        implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+        implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
         implicit val doc: Document = asDocument(view(Seq(
           summaryListRow(messagesForLanguage.nino, Html(testNino)),
@@ -78,7 +78,7 @@ class ViewAppealDetailsViewSpec extends ViewBehaviours with GuiceOneAppPerSuite 
 
       "is a 2nd Stage Appeal (Review)" should {
 
-        implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP2ndStage)
+        implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP2ndStage)
 
         implicit val doc: Document = asDocument(view(Seq(
           summaryListRow(messagesForLanguage.nino, Html(testNino)),

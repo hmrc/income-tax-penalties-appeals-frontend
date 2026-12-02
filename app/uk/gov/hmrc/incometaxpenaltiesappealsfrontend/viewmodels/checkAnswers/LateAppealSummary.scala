@@ -31,7 +31,7 @@ import javax.inject.Inject
 
 class LateAppealSummary @Inject()(implicit val appConfig: AppConfig) extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     LateAppealPage.value.map { lateAppeal =>
       summaryListRow(
         label = messages("checkYourAnswers.lateAppeal.key", user.lateAppealDays()),

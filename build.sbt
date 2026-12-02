@@ -2,7 +2,7 @@ import play.sbt.routes.RoutesKeys
 import uk.gov.hmrc.DefaultBuildSettings
 
 ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.3.6"
+ThisBuild / scalaVersion := "3.10.1"
 
 lazy val microservice = Project("income-tax-penalties-appeals-frontend", file("."))
   .enablePlugins(play.sbt.PlayScala, SbtDistributablesPlugin)
@@ -27,16 +27,20 @@ lazy val microservice = Project("income-tax-penalties-appeals-frontend", file(".
       "-Wconf:msg=unused&src=.*Routes\\.scala:s",
       "-Wconf:msg=unused&src=.*ReverseRoutes\\.scala:s",
       "-Wconf:msg=Flag.*repeatedly:s",
-      "-Wconf:msg=Setting -Wunused set to all redundantly:s"
+      "-Wconf:msg=Setting -Wunused set to all redundantly:s",
+      "-Wconf:msg=ArrowAssoc:s",
+      "-Wconf:msg=-encoding was updated:s",
+      "-Wconf:src=.*html.*:s"
     ),
     pipelineStages := Seq(gzip),
     PlayKeys.playDefaultPort := 9188
   )
   .settings(Test/logBuffered := false)
   .settings(CodeCoverageSettings.settings *)
-  .settings(inConfig(Test)(testSettings): _*)
+  .settings(inConfig(Test)(testSettings)*)
+  .settings(DefaultBuildSettings.targetJvm := "jvm-21")
 
-lazy val testSettings: Seq[Def.Setting[_]] = Seq(
+lazy val testSettings: Seq[Def.Setting[?]] = Seq(
     unmanagedSourceDirectories += baseDirectory.value / "test-fixtures",
     Test / javaOptions += "-Dlogger.resource=logback-test.xml",
 )

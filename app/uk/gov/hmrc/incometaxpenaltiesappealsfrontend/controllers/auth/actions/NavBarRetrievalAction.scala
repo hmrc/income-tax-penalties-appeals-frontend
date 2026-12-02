@@ -43,8 +43,8 @@ class NavBarRetrievalAction @Inject()(val messageCountConnector: MessageCountCon
 
     request match {
       case _req: AuthorisedAndEnrolledIndividual[A] => request.session.get(IncomeTaxSessionKeys.origin) match {
-        case Some("PTA") => handlePtaNavBar()(_req, implicitly)
-        case Some("BTA") => handleBtaNavBar()(_req)
+        case Some("PTA") => handlePtaNavBar()(using _req, implicitly)
+        case Some("BTA") => handleBtaNavBar()(using _req)
         case _ =>
           logger.info("[NavBarRetrievalAction][refine] No origin found in session, not constructing a Nav Bar as can't determine PTA or BTA")
           Future.successful(Right(request))
@@ -56,7 +56,7 @@ class NavBarRetrievalAction @Inject()(val messageCountConnector: MessageCountCon
   private def handlePtaNavBar[A]()(implicit request: AuthorisedAndEnrolledIndividual[A], hc: HeaderCarrier): Future[Either[Result, CurrentUserRequest[A]]] = {
     messageCountConnector.getMessageCount().map { _ =>
       Right(request.addServiceNavigation(createPtaServiceNavigation()))
-    }.recover { case ex =>
+    }.recover { case _ =>
       logger.warn("[NavBarRetrievalAction][refine] Failed to retrieve message count from 'message' microservice, continuing with 0 messages")
       Right(request.addServiceNavigation(createPtaServiceNavigation()))
     }

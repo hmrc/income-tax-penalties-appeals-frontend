@@ -52,7 +52,7 @@ class HasHospitalStayEndedSummarySpec extends AnyWordSpec with Matchers with Gui
             if (reason != UnexpectedHospital) {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                 HasHospitalStayEndedSummary.row() shouldBe None
               }
 
@@ -61,7 +61,7 @@ class HasHospitalStayEndedSummarySpec extends AnyWordSpec with Matchers with Gui
               "there's no answer" should {
 
                 "return None" in {
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                   HasHospitalStayEndedSummary.row() shouldBe None
                 }
               }
@@ -72,7 +72,7 @@ class HasHospitalStayEndedSummarySpec extends AnyWordSpec with Matchers with Gui
 
                   "must output the expected row with a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       emptyUserAnswersWithLSP
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(HasHospitalStayEndedPage, true)
@@ -98,7 +98,7 @@ class HasHospitalStayEndedSummarySpec extends AnyWordSpec with Matchers with Gui
 
                   "must output the expected row WITHOUT a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       emptyUserAnswersWithLSP
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(HasHospitalStayEndedPage, false)

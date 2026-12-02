@@ -25,7 +25,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.utils.requiredAnswers.CYAJo
 
 import java.time.LocalDate
 
-abstract class RequiredAnswersJourney(user: CurrentUserRequestWithAnswers[_]) {
+abstract class RequiredAnswersJourney(user: CurrentUserRequestWithAnswers[?]) {
   def startPage: CYAJourneyStep
 
   def next[A](currentStep: QuestionPage[A], answer: A, reasonableExcuse: Option[ReasonableExcuse]): CYAJourneyStep
@@ -35,54 +35,54 @@ abstract class RequiredAnswersJourney(user: CurrentUserRequestWithAnswers[_]) {
   protected def whenDidEventHappen(reasonableExcuse: ReasonableExcuse): QuestionPage[LocalDate] = QuestionPage(
     WhenDidEventHappenPage,
     routes.WhenDidEventHappenController.onPageLoad(reasonableExcuse, user.isAgent, mode)
-  )(implicitly[Reads[LocalDate]])
+  )( using implicitly[Reads[LocalDate]])
 
   protected def whenDidEventEnd(reasonableExcuse: ReasonableExcuse): QuestionPage[LocalDate] = QuestionPage(
     WhenDidEventEndPage,
     routes.WhenDidEventEndController.onPageLoad(reasonableExcuse, user.isAgent, mode)
-  )(implicitly[Reads[LocalDate]])
+  )( using implicitly[Reads[LocalDate]])
 
   protected val reasonForLateAppeal: QuestionPage[String] = QuestionPage(
     LateAppealPage,
     routes.LateAppealController.onPageLoad(user.isAgent, user.is2ndStageAppeal, mode)
-  )(implicitly[Reads[String]])
+  )(using implicitly[Reads[String]])
 
   protected val honestyDeclaration: QuestionPage[Boolean] = QuestionPage(
     HonestyDeclarationPage,
     routes.HonestyDeclarationController.onPageLoad(user.isAgent, user.is2ndStageAppeal)
-  )(implicitly[Reads[Boolean]])
+  )(using implicitly[Reads[Boolean]])
 
   protected val hasCrimeBeenReported: QuestionPage[CrimeReportedEnum.Value] = QuestionPage(
     CrimeReportedPage,
     routes.CrimeReportedController.onPageLoad(user.isAgent, mode)
-  )(implicitly[Reads[CrimeReportedEnum.Value]])
+  )(using implicitly[Reads[CrimeReportedEnum.Value]])
 
   protected val hasHospitalStayEnded: QuestionPage[Boolean] = QuestionPage(
     HasHospitalStayEndedPage,
     routes.HasHospitalStayEndedController.onPageLoad(user.isAgent, mode)
-  )(implicitly[Reads[Boolean]])
+  )(using implicitly[Reads[Boolean]])
 
   protected val uploadEvidence: QuestionPage[Boolean] = QuestionPage(
     ExtraEvidencePage, routes.ExtraEvidenceController.onPageLoad(user.isAgent, user.is2ndStageAppeal, mode)
-  )(implicitly[Reads[Boolean]])
+  )(using implicitly[Reads[Boolean]])
 
   protected val reasonForMissedDeadline: QuestionPage[String] = QuestionPage(
     MissedDeadlineReasonPage,
     routes.MissedDeadlineReasonController.onPageLoad(user.isLPP, user.isAgent, user.is2ndStageAppeal, mode)
-  )(implicitly[Reads[String]])
+  )(using implicitly[Reads[String]])
 
   protected val reasonableExcuse: QuestionPage[ReasonableExcuse] = QuestionPage(
     ReasonableExcusePage,
     routes.ReasonableExcuseController.onPageLoad(user.isAgent, mode)
-  )(implicitly[Reads[ReasonableExcuse]])
+  )(using implicitly[Reads[ReasonableExcuse]])
 
   protected val reviewMoreThan30Days: QuestionPage[ReviewMoreThan30DaysEnum.Value] = QuestionPage(
     ReviewMoreThan30DaysPage,
     routes.ReviewMoreThan30DaysController.onPageLoad(user.isAgent, mode)
-  )(implicitly[Reads[ReviewMoreThan30DaysEnum.Value]])
+  )(using implicitly[Reads[ReviewMoreThan30DaysEnum.Value]])
 
   protected val jointAppeal: QuestionPage[Boolean] = QuestionPage(
     JointAppealPage,
     routes.JointAppealController.onPageLoad(user.isAgent, user.is2ndStageAppeal, mode)
-  )(implicitly[Reads[Boolean]])
+  )(using implicitly[Reads[Boolean]])
 }

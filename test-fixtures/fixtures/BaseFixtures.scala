@@ -279,7 +279,7 @@ trait BaseFixtures {
       |}
       |""".stripMargin)
 
-  def userRequestWithAnswers(userAnswers: UserAnswers, optArn: Option[String] = None): CurrentUserRequestWithAnswers[_] = {
+  def userRequestWithAnswers(userAnswers: UserAnswers, optArn: Option[String] = None): CurrentUserRequestWithAnswers[?] = {
     val penaltyData = userAnswers.getAnswerForKey[PenaltyData](IncomeTaxSessionKeys.penaltyData).getOrElse(penaltyDataLSP)
     val enrolledRequest = optArn match {
       case Some(_) => AuthorisedAndEnrolledAgent(sessionData, optArn)(FakeRequest())
@@ -288,7 +288,7 @@ trait BaseFixtures {
     CurrentUserRequestWithAnswers(userAnswers, penaltyData)(enrolledRequest)
   }
 
-  def agentUserRequestWithAnswers(userAnswers: UserAnswers): CurrentUserRequestWithAnswers[_] =
+  def agentUserRequestWithAnswers(userAnswers: UserAnswers): CurrentUserRequestWithAnswers[?] =
     userRequestWithAnswers(userAnswers, Some(testArn))
 
 }

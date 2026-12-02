@@ -58,12 +58,12 @@ object UserAnswers {
 
   val reads: Reads[UserAnswers] = {
     (__ \ "journeyId").read[String].and((__ \ "data").read[JsObject]).and(
-      (__ \ "lastUpdated").read(MongoJavatimeFormats.instantFormat))(UserAnswers.apply _)
+      (__ \ "lastUpdated").read(using MongoJavatimeFormats.instantFormat))(UserAnswers.apply)
   }
 
   val writes: Writes[UserAnswers] = {
     (__ \ "journeyId").write[String].and((__ \ "data").write[JsObject]).and(
-      (__ \ "lastUpdated").write(MongoJavatimeFormats.instantFormat))(unlift(UserAnswers.unapply))
+      (__ \ "lastUpdated").write(using MongoJavatimeFormats.instantFormat))(unlift(UserAnswers.unapply))
   }
 
   implicit val format: Format[UserAnswers] = Format(reads, writes)

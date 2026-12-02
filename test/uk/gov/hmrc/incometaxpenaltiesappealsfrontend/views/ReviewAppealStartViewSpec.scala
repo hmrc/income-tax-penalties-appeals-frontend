@@ -38,7 +38,7 @@ class ReviewAppealStartViewSpec extends ViewBehaviours with GuiceOneAppPerSuite 
   lazy val timeMachine: TimeMachine = app.injector.instanceOf[TimeMachine]
 
   implicit lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
-  implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+  implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
   object Selectors extends BaseSelectors
 

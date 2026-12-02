@@ -48,7 +48,7 @@ class ReviewMoreThan30DaysSummarySpec extends AnyWordSpec with Matchers with Gui
         "there's no answer" should {
 
           "return None" in {
-            implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP2ndStage)
+            implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP2ndStage)
             CrimeReportedSummary.row() shouldBe None
           }
         }
@@ -59,7 +59,7 @@ class ReviewMoreThan30DaysSummarySpec extends AnyWordSpec with Matchers with Gui
 
             "must output the expected row with a change link" in {
 
-              implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+              implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                 emptyUserAnswersWithLSP2ndStage
                   .setAnswer(ReviewMoreThan30DaysPage, ReviewMoreThan30DaysEnum.yes)
               )
@@ -84,7 +84,7 @@ class ReviewMoreThan30DaysSummarySpec extends AnyWordSpec with Matchers with Gui
 
             "must output the expected row WITHOUT a change link" in {
 
-              implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+              implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                 emptyUserAnswersWithLSP2ndStage
                   .setAnswer(ReviewMoreThan30DaysPage, ReviewMoreThan30DaysEnum.yes)
               )

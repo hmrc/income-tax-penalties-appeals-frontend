@@ -28,6 +28,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html._
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
+import scala.annotation.unused
 
 
 class JointAppealController @Inject()(jointAppeal: JointAppealView,
@@ -37,7 +38,7 @@ class JointAppealController @Inject()(jointAppeal: JointAppealView,
                                       override val controllerComponents: MessagesControllerComponents
                                      )(implicit ec: ExecutionContext) extends BaseUserAnswersController {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
 
     user.penaltyData.multiplePenaltiesData match {
       case Some(multiplePenaltiesData) =>
@@ -54,7 +55,7 @@ class JointAppealController @Inject()(jointAppeal: JointAppealView,
     }
   }
 
-  def submit(isAgent: Boolean, is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
+  def submit(isAgent: Boolean, @unused is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
 
     JointAppealForm.form(user.is2ndStageAppeal).bindFromRequest().fold(
       formWithErrors => {

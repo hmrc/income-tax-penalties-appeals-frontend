@@ -29,7 +29,7 @@
         warning: components.WarningText,
         appConfig: AppConfig
 )
-@(isLate: Boolean, isLPP: Boolean, isAgent: Boolean, action: Call)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(isLate: Boolean, isLPP: Boolean, isAgent: Boolean, action: Call)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @isLPPText = {@if(isLPP) {.lpp} else {.lsp}}
 @cessationLink = {@link(link = appConfig.cessationRedirectUrl(isAgent), messageKey = "appeal.start.cessation.link", id = Some("cessationLink"))}

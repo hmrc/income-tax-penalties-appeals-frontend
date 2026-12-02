@@ -48,25 +48,25 @@ object AppealSubmission {
   private def parseAppealInformationToJson(payload: AppealInformation): JsValue =
     payload.reasonableExcuse match {
       case Bereavement =>
-        Json.toJson(payload.asInstanceOf[BereavementAppealInformation])(BereavementAppealInformation.bereavementAppealWrites)
+        Json.toJson(payload.asInstanceOf[BereavementAppealInformation])(using BereavementAppealInformation.bereavementAppealWrites)
       case Crime =>
-        Json.toJson(payload.asInstanceOf[CrimeAppealInformation])(CrimeAppealInformation.crimeAppealWrites)
+        Json.toJson(payload.asInstanceOf[CrimeAppealInformation])(using CrimeAppealInformation.crimeAppealWrites)
       case FireOrFlood =>
-        Json.toJson(payload.asInstanceOf[FireOrFloodAppealInformation])(FireOrFloodAppealInformation.fireOrFloodAppealWrites)
+        Json.toJson(payload.asInstanceOf[FireOrFloodAppealInformation])(using FireOrFloodAppealInformation.fireOrFloodAppealWrites)
       case TechnicalIssues =>
-        Json.toJson(payload.asInstanceOf[TechnicalIssuesAppealInformation])(TechnicalIssuesAppealInformation.technicalIssuesAppealWrites)
+        Json.toJson(payload.asInstanceOf[TechnicalIssuesAppealInformation])(using TechnicalIssuesAppealInformation.technicalIssuesAppealWrites)
       case Health =>
-        Json.toJson(payload.asInstanceOf[HealthAppealInformation])(HealthAppealInformation.healthAppealWrites)
+        Json.toJson(payload.asInstanceOf[HealthAppealInformation])(using HealthAppealInformation.healthAppealWrites)
       case UnexpectedHospital =>
-        Json.toJson(payload.asInstanceOf[HealthAppealInformation])(HealthAppealInformation.healthAppealWrites)
+        Json.toJson(payload.asInstanceOf[HealthAppealInformation])(using HealthAppealInformation.healthAppealWrites)
       case Other =>
-        Json.toJson(payload.asInstanceOf[OtherAppealInformation])(OtherAppealInformation.otherAppealInformationWrites)
+        Json.toJson(payload.asInstanceOf[OtherAppealInformation])(using OtherAppealInformation.otherAppealInformationWrites)
     }
 
   //scalastyle:off
   def constructModelBasedOnReasonableExcuse(reasonableExcuse: ReasonableExcuse,
                                             uploadedFiles: Option[Seq[UploadJourney]])
-                                           (implicit request: CurrentUserRequestWithAnswers[_], timeMachine: TimeMachine, appConfig: AppConfig): AppealSubmission = {
+                                           (implicit request: CurrentUserRequestWithAnswers[?], timeMachine: TimeMachine, appConfig: AppConfig): AppealSubmission = {
     val isClientResponsibleForSubmission: Option[Boolean] = if (request.isLPP && request.isAgent) Some(true) else request.userAnswers.getAnswer(WhoPlannedToSubmitPage).map(_ == AgentClientEnum.client)
     val isClientResponsibleForLateSubmission: Option[Boolean] = if (request.isLPP && request.isAgent) Some(true)
     else if (request.userAnswers.getAnswer(WhoPlannedToSubmitPage).contains(AgentClientEnum.agent)) {
@@ -188,7 +188,7 @@ object AppealSubmission {
     }
   }
 
-  private def constructAgentDetails(arn: String)(implicit request: CurrentUserRequestWithAnswers[_]): AgentDetails =
+  private def constructAgentDetails(arn: String)(implicit request: CurrentUserRequestWithAnswers[?]): AgentDetails =
     AgentDetails(
       agentReferenceNo = arn,
       isExcuseRelatedToAgent = request.userAnswers.getAnswer(WhoPlannedToSubmitPage).contains(AgentClientEnum.agent) &&
@@ -217,17 +217,17 @@ object AppealSubmission {
   val auditWrites: Writes[AppealSubmission] = Writes { model =>
     model.appealInformation match {
       case info: BereavementAppealInformation =>
-        Json.toJson(info)(BereavementAppealInformation.auditWrites)
+        Json.toJson(info)(using BereavementAppealInformation.auditWrites)
       case info: CrimeAppealInformation =>
-        Json.toJson(info)(CrimeAppealInformation.auditWrites)
+        Json.toJson(info)(using CrimeAppealInformation.auditWrites)
       case info: FireOrFloodAppealInformation =>
-        Json.toJson(info)(FireOrFloodAppealInformation.auditWrites)
+        Json.toJson(info)(using FireOrFloodAppealInformation.auditWrites)
       case info: TechnicalIssuesAppealInformation =>
-        Json.toJson(info)(TechnicalIssuesAppealInformation.auditWrites)
+        Json.toJson(info)(using TechnicalIssuesAppealInformation.auditWrites)
       case info: HealthAppealInformation =>
-        Json.toJson(info)(HealthAppealInformation.auditWrites)
+        Json.toJson(info)(using HealthAppealInformation.auditWrites)
       case info: OtherAppealInformation =>
-        Json.toJson(info)(OtherAppealInformation.auditWrites)
+        Json.toJson(info)(using OtherAppealInformation.auditWrites)
       case info =>
         throw new UnsupportedOperationException(s"Audit writes for model of type '${info.getClass.getSimpleName}' are not supported")
     }

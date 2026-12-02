@@ -49,7 +49,7 @@ class MissedDeadlineReasonSummarySpec extends AnyWordSpec with Matchers with Gui
         "there's no answer" should {
 
           "return None" in {
-            implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+            implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
             MissedDeadlineReasonSummary.row() shouldBe None
           }
         }
@@ -66,7 +66,7 @@ class MissedDeadlineReasonSummarySpec extends AnyWordSpec with Matchers with Gui
 
                   s"joint appeal == $isJointAppeal" when {
 
-                    implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       userAnswers = (if (is2ndStageAppeal) emptyUserAnswersWithLPP2ndStage else emptyUserAnswersWithLPP)
                         .setAnswer(ReasonableExcusePage, Other)
                         .setAnswer(JointAppealPage, isJointAppeal)
@@ -110,7 +110,7 @@ class MissedDeadlineReasonSummarySpec extends AnyWordSpec with Matchers with Gui
 
               "when penalty type is LSP" when {
 
-                implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                   userAnswers = (if (is2ndStageAppeal) emptyUserAnswersWithLSP2ndStage else emptyUserAnswersWithLSP)
                     .setAnswer(ReasonableExcusePage, Other)
                     .setAnswer(MissedDeadlineReasonPage, "foo")

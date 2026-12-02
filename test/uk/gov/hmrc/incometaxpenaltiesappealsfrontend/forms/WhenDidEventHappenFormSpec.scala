@@ -50,7 +50,7 @@ class WhenDidEventHappenFormSpec extends AnyWordSpec with should.Matchers with G
             s"WhenDidEventHappenForm with $reason and isLPP='$isLPP' and isAgent='$isAgent'" should {
 
               if(reason == Other || reason == Health) {
-                implicit val user: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+                implicit val user: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
 
                 val infix = if (isLPP) ".lpp" else ".lsp"
 
@@ -67,7 +67,7 @@ class WhenDidEventHappenFormSpec extends AnyWordSpec with should.Matchers with G
                 )
               } else { //Reason is NOT 'other' or 'health'
 
-                implicit val user: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+                implicit val user: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
 
                 behave like dateForm(
                   form = WhenDidEventHappenForm.form(reason, isLPP),
@@ -88,7 +88,7 @@ class WhenDidEventHappenFormSpec extends AnyWordSpec with should.Matchers with G
     }
   }
   "the heading for whenDidEventHappen" should {
-    implicit val user: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+    implicit val user: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
     "return the LPP heading key when isLPP is true" in {
       WhenDidEventHappenHelper.healthHeading(isLPP = true) shouldBe "whenDidEventHappen.health.lpp.headingAndTitle"
     }

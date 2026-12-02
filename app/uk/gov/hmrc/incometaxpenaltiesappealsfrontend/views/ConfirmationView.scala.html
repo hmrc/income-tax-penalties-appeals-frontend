@@ -28,7 +28,7 @@
         caption: components.PenaltyCaption,
         link: Link)
 
-@(isAgent: Boolean, isSecondStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages,appConfig: AppConfig)
+@(isAgent: Boolean, isSecondStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages,appConfig: AppConfig)
 
 
 @reviewOrAppeal = {@if(isSecondStageAppeal){.review}}

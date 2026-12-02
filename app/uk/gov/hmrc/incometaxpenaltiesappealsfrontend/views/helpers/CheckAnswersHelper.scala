@@ -26,7 +26,7 @@ import javax.inject.Inject
 
 class CheckAnswersHelper @Inject()(lateAppealSummary: LateAppealSummary) {
 
-  def constructSummaryListRows(uploadedFiles: Seq[UploadJourney], showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Seq[SummaryListRow] =
+  def constructSummaryListRows(uploadedFiles: Seq[UploadJourney], showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Seq[SummaryListRow] =
     Seq(
       WhoPlannedToSubmitSummary.row(showActionLinks),
       WhatCausedYouToMissDeadlineSummary.row(showActionLinks),

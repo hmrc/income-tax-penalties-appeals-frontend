@@ -28,7 +28,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object ReasonableExcuseSummary extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] = {
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] = {
     Option.when(!user.is2ndStageAppeal)(ReasonableExcusePage.value.map { reasonableExcuse =>
       summaryListRow(
         label = messages("checkYourAnswers.reasonableExcuse.key"),

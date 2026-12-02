@@ -61,7 +61,7 @@ class AuthoriseAndRetrieveMtdAgent @Inject()(override val authConnector: AuthCon
             Future.successful(Left(Redirect(routes.UnauthorisedErrorController.onPageLoad())))
           }.recoverWith {
             case authorisationException: AuthorisationException =>
-              handleAuthFailure(authorisationException, isAgent = true)(implicitly, implicitly, logger).map(Left(_))
+              handleAuthFailure(authorisationException, isAgent = true)(using implicitly, implicitly, logger).map(Left(_))
           }
     }
   }

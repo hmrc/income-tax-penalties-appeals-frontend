@@ -39,7 +39,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForBereavementJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForBereavementJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -92,7 +92,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForBereavementJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForBereavementJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -144,7 +144,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForBereavementJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForBereavementJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForBereavementJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.agent)
@@ -208,7 +208,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForCrimeJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForCrimeJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -263,7 +263,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForCrimeJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForCrimeJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -317,7 +317,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForCrimeJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForCrimeJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.agent)
@@ -383,7 +383,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForFireAndFloodJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForFireAndFloodJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -436,7 +436,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForFireAndFloodJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForFireAndFloodJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -488,7 +488,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForFireAndFloodJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForFireAndFloodJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.client)
@@ -552,7 +552,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForTechnicalIssuesJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForTechnicalIssuesJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -607,7 +607,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForTechnicalIssuesJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForTechnicalIssuesJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -661,7 +661,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForTechnicalIssuesJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForTechnicalIssuesJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.client)
@@ -727,7 +727,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHealthIssuesJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHealthIssuesJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -785,7 +785,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHealthIssuesJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHealthIssuesJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -841,7 +841,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHealthIssuesJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHealthIssuesJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.client)
@@ -910,7 +910,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHospitalStayJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHospitalStayJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -969,7 +969,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHospitalStayJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHospitalStayJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -1025,7 +1025,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForHospitalStayJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForHospitalStayJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.client)
@@ -1095,7 +1095,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForOtherJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForOtherJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -1169,7 +1169,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForOtherJourney
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForOtherJourney
 
           AppealSubmissionAuditModel(
             penaltyNumber = "pen1234",
@@ -1242,7 +1242,7 @@ class AppealSubmissionAuditModelSpec extends AnyWordSpec with Matchers with File
 
         "serialise the Audit event correctly" in {
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = fakeRequestForOtherJourney.copy(
+          implicit val request: CurrentUserRequestWithAnswers[?] = fakeRequestForOtherJourney.copy(
             arn = Some("XARN1234567"),
             userAnswers = fakeRequestForCrimeJourney.userAnswers
               .setAnswer(WhatCausedYouToMissDeadlinePage, AgentClientEnum.client)

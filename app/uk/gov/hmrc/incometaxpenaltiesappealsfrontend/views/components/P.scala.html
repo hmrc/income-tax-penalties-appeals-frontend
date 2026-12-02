@@ -18,4 +18,4 @@
 
 @(msg: String, elmId: Option[String] = None, classes: Option[String] = None, args: Seq[Any] = Seq())(implicit messages: Messages)
 
-<p @if(elmId.isDefined){ id="@{elmId.get}"} class="@classes.getOrElse("govuk-body")">@Html(messages(msg, args:_*))</p>
+<p @if(elmId.isDefined){ id="@{elmId.get}"} class="@classes.getOrElse("govuk-body")">@Html(messages(msg, args*))</p>

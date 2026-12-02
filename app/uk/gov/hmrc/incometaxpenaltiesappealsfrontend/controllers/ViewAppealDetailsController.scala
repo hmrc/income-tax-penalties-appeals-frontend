@@ -30,6 +30,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html._
 
 import javax.inject.Inject
 import scala.concurrent.ExecutionContext
+import scala.annotation.unused
 
 
 class ViewAppealDetailsController @Inject()(viewAppealDetails: ViewAppealDetailsView,
@@ -41,7 +42,7 @@ class ViewAppealDetailsController @Inject()(viewAppealDetails: ViewAppealDetails
                                             override val controllerComponents: MessagesControllerComponents,
                                            )(implicit ec: ExecutionContext, val appConfig: AppConfig, timeMachine: TimeMachine) extends BaseUserAnswersController with Logging {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
     withAnswer(ReasonableExcusePage) { reasonableExcuse =>
 
       val fUploadedFiles = upscanService.getAllReadyFiles(user.journeyId)
