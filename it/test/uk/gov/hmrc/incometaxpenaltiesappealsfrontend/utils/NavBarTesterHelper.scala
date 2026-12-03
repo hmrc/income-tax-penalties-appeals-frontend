@@ -24,7 +24,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.stubs.{AuthStub, IncomeTaxS
 
 
 trait NavBarTesterHelper extends AnyWordSpec with MessagesStub {
-  this: ComponentSpecHelper with AuthStub with IncomeTaxSessionDataStub =>
+  this: ComponentSpecHelper & AuthStub & IncomeTaxSessionDataStub =>
 
   def testNavBar(url: String, queryParams: Map[String, String] = Map.empty)(runStubsAndUserAnswersSetup: => Unit = ()): Unit = {
     "Checking the Navigation Bar" when {

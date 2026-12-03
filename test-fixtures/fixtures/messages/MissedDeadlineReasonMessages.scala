@@ -16,6 +16,8 @@
 
 package fixtures.messages
 
+import scala.annotation.unused
+
 object MissedDeadlineReasonMessages {
 
   sealed trait Messages { this: i18n =>
@@ -26,7 +28,7 @@ object MissedDeadlineReasonMessages {
       else "Why was the submission deadline missed?"
     }
 
-    def hintText(isLPP: Boolean, is2ndStageAppeal: Boolean, isJointAppeal: Boolean = false, isAgent: Boolean = false): String = {
+    def hintText(isLPP: Boolean, is2ndStageAppeal: Boolean, isJointAppeal: Boolean = false,@unused isAgent: Boolean = false): String = {
       if(is2ndStageAppeal && isJointAppeal) "Briefly explain why you feel that the original appeal decisions were incorrect."
       else if(is2ndStageAppeal) "Briefly explain why you feel that the original appeal decision was incorrect."
       else if(isLPP && isJointAppeal) "Tell us why you missed the payment deadline for both penalties."
@@ -73,7 +75,7 @@ object MissedDeadlineReasonMessages {
       else "Beth oedd y rheswm dros fethu’r dyddiad cau ar gyfer cyflwyno?"
     }
 
-    override def hintText(isLPP: Boolean, is2ndStageAppeal: Boolean, isJointAppeal: Boolean = false, isAgent: Boolean = false): String = {
+    override def hintText(isLPP: Boolean, is2ndStageAppeal: Boolean, isJointAppeal: Boolean = false, @unused isAgent: Boolean = false): String = {
       if(is2ndStageAppeal && isJointAppeal) "Yn fras, nodwch pam eich bod o’r farn bod y penderfyniadau gwreiddiol yn anghywir."
       else if(is2ndStageAppeal) "Yn fras, nodwch pam eich bod o’r farn bod y penderfyniad gwreiddiol yn anghywir."
       else if(isLPP && isJointAppeal) "Rhowch wybod i ni pam gwnaethoch fethu’r dyddiadau cau  ar gyfer talu ar gyfer y ddwy gosb."

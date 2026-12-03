@@ -21,6 +21,7 @@ import org.scalatest.TestSuite
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.audit.AuditModel
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.services.AuditService
+import scala.annotation.unused
 
 trait MockAuditService extends MockFactory { this: TestSuite =>
 
@@ -36,6 +37,6 @@ trait MockAuditService extends MockFactory { this: TestSuite =>
   def verifyAuditEvent(model: AuditModel): Unit =
     (stubAuditService.audit(_: AuditModel)(_:HeaderCarrier)).verify(model, *).once()
 
-  def mockAudit(auditModel: AuditModel): Unit =
+  def mockAudit(@unused auditModel: AuditModel): Unit =
     (mockAuditService.audit(_: AuditModel)(_: HeaderCarrier)).expects(*,*).returning(())
 }

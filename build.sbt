@@ -30,7 +30,8 @@ lazy val microservice = Project("income-tax-penalties-appeals-frontend", file(".
       "-Wconf:msg=Setting -Wunused set to all redundantly:s",
       "-Wconf:msg=ArrowAssoc:s",
       "-Wconf:msg=-encoding was updated:s",
-      "-Wconf:src=.*html.*:s"
+      "-Wconf:src=.*html.*:s",
+      "-Wconf:msg=Implicit parameters should be provided with a `using` clause:s"
     ),
     pipelineStages := Seq(gzip),
     PlayKeys.playDefaultPort := 9188
@@ -54,3 +55,4 @@ lazy val it = project
   ))
   .settings(Test/logBuffered := false)
   .settings(libraryDependencies ++= AppDependencies.it)
+  .settings(DefaultBuildSettings.targetJvm := "jvm-21")

@@ -32,7 +32,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.featureswitch.core.models.F
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.featureswitch.frontend.connectors.FeatureSwitchApiConnector
 import izumi.reflect.Tag
 import play.api.libs.ws.BodyWritable
-
+import java.net.URI
 import java.net.URL
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -61,11 +61,11 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Retrieve Feature Switch Settings when OK and has a valid Json Body" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
       val jsonResponse = Json.toJson(testFeatureSwitches)
 
       (mockHttpClient.get(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
       (() => mockResponse.status).expects().returning(OK)
@@ -78,10 +78,10 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Throw Exception when not OK" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
 
       (mockHttpClient.get(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
 
@@ -94,12 +94,12 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Throw Exception when the Json Body is Invalid" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
       val invalidJson = Json.obj("return" -> "invalidData")
 
 
       (mockHttpClient.get(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
       (() => mockResponse.status).expects().returning(OK)
@@ -117,12 +117,12 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Retrieve Feature Switch Settings when OK and has a valid Json Body" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
       val jsonResponse = Json.toJson(testUpdatedFeatureSwitches)
 
       (mockHttpClient.post(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.withBody[JsValue](_: JsValue)(_: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.withBody[JsValue](_: JsValue)(using _: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
       (() => mockResponse.status).expects().returning(OK)
@@ -135,11 +135,11 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Throw Exception when not OK" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
 
       (mockHttpClient.post(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.withBody[JsValue](_: JsValue)(_: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.withBody[JsValue](_: JsValue)(using _: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
       (() => mockResponse.status).expects().returning(INTERNAL_SERVER_ERROR)
@@ -151,12 +151,12 @@ class FeatureSwitchApiConnectorSpec extends AnyWordSpec with should.Matchers wit
 
     "Throw Exception when the Json Body is Invalid" in {
 
-      val url = new URL("http://localhost:9000/test")
+      val url = URI.create("http://localhost:9000/test").toURL
       val invalidJson = Json.obj("return" -> "invalidData")
 
       (mockHttpClient.post(_: URL)(_:HeaderCarrier)).expects(url, *).returning(mockRequestBuilder)
-      (mockRequestBuilder.withBody[JsValue](_: JsValue)(_: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
-      (mockRequestBuilder.execute[HttpResponse](_: HttpReads[HttpResponse], _: ExecutionContext))
+      (mockRequestBuilder.withBody[JsValue](_: JsValue)(using _: BodyWritable[JsValue], _: Tag[JsValue], _: ExecutionContext)).expects(*,*,*,*).returning(mockRequestBuilder)
+      (mockRequestBuilder.execute[HttpResponse](using _: HttpReads[HttpResponse], _: ExecutionContext))
         .expects(*, *)
         .returning(Future.successful(mockResponse))
       (() => mockResponse.status).expects().returning(OK)
