@@ -20,5 +20,5 @@ import play.api.libs.json.{JsNull, JsObject, Json}
 
 trait JsonUtils {
   def jsonObjNoNulls(fields: (String, Json.JsValueWrapper)*): JsObject =
-    JsObject(Json.obj(fields:_*).fields.filterNot(_._2 == JsNull).filterNot(_._2 == Json.obj()))
+    JsObject(Json.obj(fields*).fields.filterNot(_._2 == JsNull).filterNot(_._2 == Json.obj()))
 }

@@ -51,7 +51,7 @@ class UploadedDocumentsSummarySpec extends AnyWordSpec with Matchers with GuiceO
 
           "return None" in {
 
-            implicit lazy val user: CurrentUserRequestWithAnswers[_] =
+            implicit lazy val user: CurrentUserRequestWithAnswers[?] =
               userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, Other))
 
             UploadedDocumentsSummary.row(Seq()) shouldBe None
@@ -62,7 +62,7 @@ class UploadedDocumentsSummarySpec extends AnyWordSpec with Matchers with GuiceO
 
           "is 1st Stage Appeal" when {
 
-            implicit lazy val user: CurrentUserRequestWithAnswers[_] =
+            implicit lazy val user: CurrentUserRequestWithAnswers[?] =
               userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, Other))
 
             "who action links == true" should {
@@ -119,7 +119,7 @@ class UploadedDocumentsSummarySpec extends AnyWordSpec with Matchers with GuiceO
 
           "is 2nd Stage Appeal (Review)" when {
 
-            implicit lazy val user: CurrentUserRequestWithAnswers[_] =
+            implicit lazy val user: CurrentUserRequestWithAnswers[?] =
               userRequestWithAnswers(emptyUserAnswersWithLSP2ndStage.setAnswer(ReasonableExcusePage, Other))
 
             "who action links == true" should {

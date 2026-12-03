@@ -19,7 +19,7 @@
 
 @this()
 
-@(confirmationBox: Boolean = false, isJointAppeal: Boolean = false)(implicit messages: Messages, user: CurrentUserRequestWithAnswers[_])
+@(confirmationBox: Boolean = false, isJointAppeal: Boolean = false)(implicit messages: Messages, user: CurrentUserRequestWithAnswers[?])
 
 @captionKey(isLPP: Boolean, isSecondLPP:Boolean, isJoint: Boolean) = @{
     if(isJoint) {

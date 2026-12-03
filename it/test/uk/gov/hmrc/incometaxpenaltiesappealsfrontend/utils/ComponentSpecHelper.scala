@@ -125,9 +125,9 @@ trait ComponentSpecHelper
               otherSessionValues: Map[String,String] = Map(),
               otherHeaderValues: Map[String, String] = Map()): WSResponse = {
     await(buildClient(uri)
-      .withHttpHeaders(otherHeaderValues.toSeq :+ "Authorization" -> "Bearer 123" :_*)
+      .withHttpHeaders(otherHeaderValues.toSeq :+ "Authorization" -> "Bearer 123" *)
       .withCookies(cookie, mockSessionCookie(isAgent, origin = origin, journeyId, otherSessionValues = otherSessionValues))
-      .withQueryStringParameters(queryParams.toSeq: _*)
+      .withQueryStringParameters(queryParams.toSeq*)
       .get())
   }
 
@@ -145,7 +145,7 @@ trait ComponentSpecHelper
             "Csrf-Token" -> "nocheck",
             "Content-Type" -> "application/json",
             "Authorization" -> "Bearer 123"
-          ): _*
+          )*
         )
         .withCookies(cookie, mockSessionCookie(isAgent, journeyId = journeyId, otherSessionValues = otherSessionValues))
         .post(writes.writes(body).toString())
@@ -165,7 +165,7 @@ trait ComponentSpecHelper
             "Csrf-Token" -> "nocheck",
             "Content-Type" -> "application/json",
             "Authorization" -> "Bearer 123"
-          ): _*
+          )*
         )
         .withCookies(mockSessionCookie(isAgent, journeyId = journeyId, otherSessionValues = otherSessionValues))
         .put(writes.writes(body).toString())
@@ -182,7 +182,7 @@ trait ComponentSpecHelper
         otherHeaderValues.toSeq ++ Seq(
           "Csrf-Token" -> "nocheck",
           "Authorization" -> "Bearer 123"
-        ): _*
+        )*
       )
       .withCookies(mockSessionCookie(isAgent, journeyId = journeyId, otherSessionValues = otherSessionValues))
       .delete())
@@ -241,7 +241,7 @@ trait ComponentSpecHelper
     }
   }
 
-  def deleteAll[A<: PlayMongoRepository[_]](repository: A): DeleteResult =
+  def deleteAll[A<: PlayMongoRepository[?]](repository: A): DeleteResult =
     repository
       .collection
       .deleteMany(filter = Document())

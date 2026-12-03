@@ -34,7 +34,7 @@
         h2: components.H2
 )
 
-@(uploadedFiles: Seq[UploadJourney])(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(uploadedFiles: Seq[UploadJourney])(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(Some(titleBuilder(messages("checkYourAnswers.headingAndTitle"))), backLinkEnabled = true, isAgent = user.isAgent) {
 

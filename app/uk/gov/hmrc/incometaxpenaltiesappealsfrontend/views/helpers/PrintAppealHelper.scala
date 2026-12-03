@@ -30,7 +30,7 @@ class PrintAppealHelper @Inject()(checkAnswersHelper: CheckAnswersHelper,
                                   timeMachine: TimeMachine) extends SummaryListRowHelper {
 
   def constructPrintSummaryRows(uploadedFiles: Seq[UploadJourney], nino: String)
-                               (implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Seq[SummaryListRow] =
+                               (implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Seq[SummaryListRow] =
     Seq(
       ninoSummaryRow(nino),
       appealDateRow(),
@@ -44,7 +44,7 @@ class PrintAppealHelper @Inject()(checkAnswersHelper: CheckAnswersHelper,
       actions = None
     )
 
-  private def appealDateRow()(implicit messages: Messages, user: CurrentUserRequestWithAnswers[_]): SummaryListRow = {
+  private def appealDateRow()(implicit messages: Messages, user: CurrentUserRequestWithAnswers[?]): SummaryListRow = {
     val msgSuffix = if(user.is2ndStageAppeal) ".review" else ""
     summaryListRow(
       label = messages(s"viewAppealDetails.appealDate$msgSuffix"),
@@ -53,7 +53,7 @@ class PrintAppealHelper @Inject()(checkAnswersHelper: CheckAnswersHelper,
     )
   }
 
-  private def penaltyPeriodRow()(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): SummaryListRow = {
+  private def penaltyPeriodRow()(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): SummaryListRow = {
     val msgSuffix = if(user.isAppealingMultipleLPPs) ".multiple" else ""
     summaryListRow(
       label = messages(s"viewAppealDetails.penaltyAppealed$msgSuffix"),

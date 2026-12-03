@@ -47,7 +47,7 @@ class JointAppealSummarySpec extends AnyWordSpec with Matchers with GuiceOneAppP
         "when the user DOES NOT have multiple LPPs" should {
 
           "return None" in {
-            implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLPP)
+            implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLPP)
             JointAppealSummary.row() shouldBe None
           }
         }
@@ -57,7 +57,7 @@ class JointAppealSummarySpec extends AnyWordSpec with Matchers with GuiceOneAppP
           "there's no answer" should {
 
             "return None" in {
-              implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithMultipleLPPs)
+              implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithMultipleLPPs)
               JointAppealSummary.row() shouldBe None
             }
           }
@@ -70,7 +70,7 @@ class JointAppealSummarySpec extends AnyWordSpec with Matchers with GuiceOneAppP
 
                 "must output the expected row with a change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithMultipleLPPs.setAnswer(JointAppealPage, true)
                   )
 
@@ -94,7 +94,7 @@ class JointAppealSummarySpec extends AnyWordSpec with Matchers with GuiceOneAppP
 
                 "must output the expected row WITHOUT a change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithMultipleLPPs.setAnswer(JointAppealPage, true)
                   )
 
@@ -111,7 +111,7 @@ class JointAppealSummarySpec extends AnyWordSpec with Matchers with GuiceOneAppP
 
               "output the 'Review appeal' content" in {
 
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                   emptyUserAnswersWithMultipleLPPs2ndStage.setAnswer(JointAppealPage, true)
                 )
 

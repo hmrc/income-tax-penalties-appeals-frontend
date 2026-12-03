@@ -78,7 +78,7 @@ object UploadJourney extends JsonUtils {
         model.uploadDetails.map(_.fileMimeType).map("fileMimeType" -> _),
         model.uploadDetails.map(_.checksum).map("fileChecksum" -> _),
         model.downloadUrl.map("downloadUrl" -> _)
-      ).flatten: _*
+      ).flatten*
     )
   }
 }

@@ -39,7 +39,7 @@ class NonJsUploadCheckAnswersViewSpec extends ViewBehaviours with GuiceOneAppPer
   lazy val messagesApi: MessagesApi = app.injector.instanceOf[MessagesApi]
 
   implicit lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
-  implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+  implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
   object Selectors extends BaseSelectors
 
@@ -100,7 +100,7 @@ class NonJsUploadCheckAnswersViewSpec extends ViewBehaviours with GuiceOneAppPer
               Selectors.title -> messagesForLanguage.headingAndTitlePlural(appConfig.upscanMaxNumberOfFiles),
               Selectors.h1 -> messagesForLanguage.headingAndTitlePlural(appConfig.upscanMaxNumberOfFiles),
               Selectors.button -> messagesForLanguage.continue
-            ): _*
+            )*
           )
 
           behave like pageWithoutElementsRendered(

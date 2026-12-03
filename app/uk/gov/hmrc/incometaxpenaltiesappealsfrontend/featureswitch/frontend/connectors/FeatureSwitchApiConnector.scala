@@ -23,7 +23,7 @@ import uk.gov.hmrc.http.HttpReads.Implicits.readRaw
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.featureswitch.core.models.FeatureSwitchSetting
 
-import java.net.URL
+import java.net.URI
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
@@ -34,7 +34,7 @@ class FeatureSwitchApiConnector @Inject()(httpClient: HttpClientV2)(implicit ec:
   def retrieveFeatureSwitches(featureSwitchProviderUrl: String
                              )(implicit reads: Reads[Seq[FeatureSwitchSetting]],
                                hc: HeaderCarrier): Future[Seq[FeatureSwitchSetting]] = {
-    httpClient.get(new URL(featureSwitchProviderUrl)).execute.map(
+    httpClient.get(URI.create(featureSwitchProviderUrl).toURL).execute.map(
       response =>
         response.status match {
           case OK =>
@@ -51,7 +51,7 @@ class FeatureSwitchApiConnector @Inject()(httpClient: HttpClientV2)(implicit ec:
                             featureSwitchSettings: Seq[FeatureSwitchSetting]
                            )(implicit hc: HeaderCarrier): Future[Seq[FeatureSwitchSetting]] = {
     httpClient
-      .post(new URL(featureSwitchProviderUrl))
+      .post(URI.create(featureSwitchProviderUrl).toURL)
       .withBody(Json.toJson(featureSwitchSettings)).execute.map {
         response =>
           response.status match {

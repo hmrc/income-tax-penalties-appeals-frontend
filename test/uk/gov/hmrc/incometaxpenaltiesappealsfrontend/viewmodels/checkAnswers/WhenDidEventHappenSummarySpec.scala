@@ -53,7 +53,7 @@ class WhenDidEventHappenSummarySpec extends AnyWordSpec with Matchers with Guice
             "there's no answer" should {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
                 WhenDidEventHappenSummary.row() shouldBe None
               }
             }
@@ -64,7 +64,7 @@ class WhenDidEventHappenSummarySpec extends AnyWordSpec with Matchers with Guice
 
                 "must output the expected row a change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithLSP
                       .setAnswer(ReasonableExcusePage, reason)
                       .setAnswer(WhenDidEventHappenPage, LocalDate.of(2025, 1, 1))
@@ -90,7 +90,7 @@ class WhenDidEventHappenSummarySpec extends AnyWordSpec with Matchers with Guice
 
                 "must output the expected row WITHOUT a change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithLSP
                       .setAnswer(ReasonableExcusePage, reason)
                       .setAnswer(WhenDidEventHappenPage, LocalDate.of(2025, 1, 1))

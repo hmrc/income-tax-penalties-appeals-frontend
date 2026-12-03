@@ -30,7 +30,7 @@ object LateAppealForm extends Mappings {
 
   val key = "delayReason"
 
-  def form(isSecondStageAppeal: Boolean)(implicit appConfig: AppConfig, messages: Messages, user: CurrentUserRequestWithAnswers[_]): Form[String] = Form[String](
+  def form(isSecondStageAppeal: Boolean)(implicit appConfig: AppConfig, messages: Messages, user: CurrentUserRequestWithAnswers[?]): Form[String] = Form[String](
     single(
       key -> text(messages(s"lateAppeal.error.required${messageKeyPrefixSimple(isSecondStageAppeal)}", user.lateAppealDays()))
         .verifying(

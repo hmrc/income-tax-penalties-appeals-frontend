@@ -34,7 +34,7 @@
         govukErrorSummary: GovukErrorSummary,
         caption: components.PenaltyCaption)
 
-@(form: Form[_], isLPP: Boolean, isAppealingMultipleLPPs: Boolean, isSecondStageAppeal: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages, appConfig: AppConfig)
+@(form: Form[?], isLPP: Boolean, isAppealingMultipleLPPs: Boolean, isSecondStageAppeal: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages, appConfig: AppConfig)
 @isLPPText = {@if(isLPP) {.lpp} else {}}
 
 @layout(Some(titleBuilder(messages(s"lateAppeal.headingAndTitle${messageKeyPrefix(isAppealingMultipleLPPs, isSecondStageAppeal)}$isLPPText", user.lateAppealDays()), Some(form))), backLinkEnabled = true, isAgent = user.isAgent) {

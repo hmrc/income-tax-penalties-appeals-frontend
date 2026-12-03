@@ -28,7 +28,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object JointAppealSummary extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(user.hasMultipleLPPs)(JointAppealPage.value.map { appealBoth =>
 
       val msgSuffix = if(user.is2ndStageAppeal) ".review" else ""

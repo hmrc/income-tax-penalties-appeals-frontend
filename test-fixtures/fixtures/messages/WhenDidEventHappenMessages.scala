@@ -18,12 +18,13 @@ package fixtures.messages
 
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.ReasonableExcuse
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.ReasonableExcuse._
+import scala.annotation.unused
 
 object WhenDidEventHappenMessages {
 
   sealed trait Messages { this: i18n =>
 
-    def headingAndTitle(reasonableExcuse: ReasonableExcuse, isLPP: Boolean, wasClientInformationIssue: Boolean): String = reasonableExcuse match {
+    def headingAndTitle(reasonableExcuse: ReasonableExcuse, isLPP: Boolean, @unused wasClientInformationIssue: Boolean): String = reasonableExcuse match {
       case Bereavement => "When did the person die?"
       case Crime => "When did the crime happen?"
       case FireOrFlood => "When did the fire or flood happen?"
@@ -40,7 +41,7 @@ object WhenDidEventHappenMessages {
     def errorMessageConstructor(reasonableExcuse: ReasonableExcuse,
                                 suffix: String,
                                 isLPP: Boolean,
-                                wasClientInformationIssue: Boolean = false,
+                                @unused wasClientInformationIssue: Boolean = false,
                                 args: Seq[String] = Seq()): String = {
       reasonableExcuse match {
         case Bereavement => suffix match {
@@ -104,7 +105,7 @@ object WhenDidEventHappenMessages {
     val cyaKeyOther: String = "Date issue stopped you from meeting the deadline"
     val cyaKeyUnexpectedHospital: String = "Date hospital stay started"
 
-    def cyaKey(reasonableExcuse: ReasonableExcuse, isLPP: Boolean = false, isAgent: Boolean = false, wasClientInformationIssue: Boolean = false): String = reasonableExcuse match {
+    def cyaKey(reasonableExcuse: ReasonableExcuse, @unused isLPP: Boolean = false, @unused isAgent: Boolean = false, @unused wasClientInformationIssue: Boolean = false): String = reasonableExcuse match {
       case Bereavement => cyaKeyBereavement
       case Crime => cyaKeyCrime
       case FireOrFlood => cyaKeyFireOrFlood
@@ -197,7 +198,7 @@ object WhenDidEventHappenMessages {
 
   object Welsh extends Messages with Cy {
 
-    override def headingAndTitle(reasonableExcuse: ReasonableExcuse, isLPP: Boolean, wasClientInformationIssue: Boolean): String = reasonableExcuse match {
+    override def headingAndTitle(reasonableExcuse: ReasonableExcuse, isLPP: Boolean, @unused wasClientInformationIssue: Boolean): String = reasonableExcuse match {
       case Bereavement => "Pryd y bu farw’r person?"
       case Crime => "Pryd ddigwyddodd y drosedd?"
       case FireOrFlood => "Pryd ddigwyddodd y tân neu lifogydd?"

@@ -38,7 +38,7 @@
         caption: components.PenaltyCaption
 )
 
-@(form: Form[_], isAgent: Boolean, firstPenaltyAmount: BigDecimal, secondPenaltyAmount: BigDecimal, is2ndStageAppeal: Boolean, mode: Mode)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(form: Form[?], isAgent: Boolean, firstPenaltyAmount: BigDecimal, secondPenaltyAmount: BigDecimal, is2ndStageAppeal: Boolean, mode: Mode)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @appealStage = {@if(is2ndStageAppeal) {.review} else {}}
 

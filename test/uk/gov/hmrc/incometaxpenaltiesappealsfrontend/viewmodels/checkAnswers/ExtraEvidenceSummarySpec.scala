@@ -52,7 +52,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
             if (reason != Other) {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                 ExtraEvidenceSummary.row() shouldBe None
               }
 
@@ -61,7 +61,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
               "there's no answer" should {
 
                 "return None" in {
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                   ExtraEvidenceSummary.row() shouldBe None
                 }
               }
@@ -74,7 +74,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                     "must output the expected row with a change link" in {
 
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(ExtraEvidencePage, true)
@@ -100,7 +100,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                     "must output the expected row WITHOUT a change link" in {
 
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(ExtraEvidencePage, true)
@@ -121,7 +121,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                     "must output the expected row with a change link" in {
 
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP2ndStage
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(ExtraEvidencePage, true)
@@ -147,7 +147,7 @@ class ExtraEvidenceSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                     "must output the expected row WITHOUT a change link" in {
 
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP2ndStage
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(ExtraEvidencePage, true)

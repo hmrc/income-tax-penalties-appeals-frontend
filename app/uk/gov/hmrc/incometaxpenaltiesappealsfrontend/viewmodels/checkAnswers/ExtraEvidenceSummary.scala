@@ -29,7 +29,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object ExtraEvidenceSummary extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(ReasonableExcusePage.value.contains(Other)) {
       val msgSuffix = if(user.is2ndStageAppeal) ".review" else ""
       ExtraEvidencePage.value.map { extraEvidence =>

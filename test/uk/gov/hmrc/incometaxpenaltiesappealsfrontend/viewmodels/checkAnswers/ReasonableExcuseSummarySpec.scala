@@ -51,7 +51,7 @@ class ReasonableExcuseSummarySpec extends AnyWordSpec with Matchers with GuiceOn
             "there's no answer" should {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
                 ReasonableExcuseSummary.row() shouldBe None
               }
             }
@@ -62,7 +62,7 @@ class ReasonableExcuseSummarySpec extends AnyWordSpec with Matchers with GuiceOn
 
                 "must output the expected row with change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason)
                   )
 
@@ -86,7 +86,7 @@ class ReasonableExcuseSummarySpec extends AnyWordSpec with Matchers with GuiceOn
 
                 "must output the expected row WITHOUT change link" in {
 
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason)
                   )
 

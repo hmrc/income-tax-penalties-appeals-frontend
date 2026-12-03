@@ -28,7 +28,7 @@
         h1: H1
 )
 
-@(printRows: Seq[SummaryListRow])(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(printRows: Seq[SummaryListRow])(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @defining(if(request.is2ndStageAppeal) ".review" else "") { msgSuffix =>
 

@@ -23,6 +23,6 @@ trait Page[A] {
   val key: String
   val subKey: String = "appealReasons"
   lazy val pageKey: String = s"$subKey.$key"
-  def value(implicit user: CurrentUserRequestWithAnswers[_], reads: Reads[A]): Option[A] = user.userAnswers.getAnswer[A](this)
+  def value(implicit user: CurrentUserRequestWithAnswers[?], reads: Reads[A]): Option[A] = user.userAnswers.getAnswer[A](this)
 
 }

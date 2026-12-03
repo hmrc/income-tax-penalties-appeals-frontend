@@ -86,7 +86,7 @@ class AuthoriseAndRetrieveMTDIndividual @Inject()(override val authConnector: Au
 
       }.recoverWith {
         case authorisationException: AuthorisationException =>
-          handleAuthFailure(authorisationException, isAgent = false)(implicitly, implicitly, logger)
+          handleAuthFailure(authorisationException, isAgent = false)(using implicitly, implicitly, logger)
             .map(Left(_))
       }
   }

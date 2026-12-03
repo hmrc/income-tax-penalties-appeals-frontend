@@ -61,7 +61,7 @@ class PrintAppealHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
             .setAnswer(WhenDidEventHappenPage, LocalDate.of(2025, 2, 1))
             .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 2, 2))
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(userAnswers)
+          implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(userAnswers)
 
             "return expecting print rows with a NINO row" in {
 
@@ -92,7 +92,7 @@ class PrintAppealHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
           val userAnswers = emptyUserAnswersWithMultipleLPPs
             .setAnswer(JointAppealPage, false)
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(userAnswers)
+          implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(userAnswers)
 
           "return the single LPP penalty row" in {
             val rows = printAppealHelper.constructPrintSummaryRows(uploads, testNino)
@@ -112,7 +112,7 @@ class PrintAppealHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
           val userAnswers = emptyUserAnswersWithMultipleLPPs
             .setAnswer(JointAppealPage, true)
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(userAnswers)
+          implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(userAnswers)
 
           "return multiple LPP penalty row" in {
             val rows = printAppealHelper.constructPrintSummaryRows(uploads, testNino)
@@ -139,7 +139,7 @@ class PrintAppealHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
             .setAnswer(WhenDidEventHappenPage, LocalDate.of(2025, 2, 1))
             .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 2, 2))
 
-          implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(userAnswers)
+          implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(userAnswers)
 
           "return expected print rows with review message content" in {
 

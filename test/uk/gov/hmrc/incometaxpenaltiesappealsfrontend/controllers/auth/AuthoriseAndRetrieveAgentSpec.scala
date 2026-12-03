@@ -38,8 +38,8 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
   lazy val errorHandler = app.injector.instanceOf[ErrorHandler]
   val bodyParsers = app.injector.instanceOf[BodyParsers.Default]
 
-  def blockWithAssertion(requestTestCase: AuthorisedUserRequest[_] => Assertion
-                        ): AuthorisedUserRequest[_] => Future[Result] = testRequest => {
+  def blockWithAssertion(requestTestCase: AuthorisedUserRequest[?] => Assertion
+                        ): AuthorisedUserRequest[?] => Future[Result] = testRequest => {
     requestTestCase(testRequest)
     Future.successful(Results.Ok("ALL GOOD"))
   }

@@ -52,7 +52,7 @@ class WhenDidEventEndFormSpec extends AnyWordSpec with should.Matchers with Guic
           form = formTechnicalIssues,
           fieldName = "date",
           errorMessageKey = errorType => s"whenDidEventEnd.technicalIssue.end.date.error.$errorType",
-          errorMessageValue = (errorType, args) => messagesForLanguage.errorMessageConstructor(errorType, TechnicalIssues, args:_*)
+          errorMessageValue = (errorType, args) => messagesForLanguage.errorMessageConstructor(errorType, TechnicalIssues, args*)
         )
 
         "not bind when the date entered is earlier than the date provided previously" in {
@@ -81,7 +81,7 @@ class WhenDidEventEndFormSpec extends AnyWordSpec with should.Matchers with Guic
           form = formUnexpectedHospital,
           fieldName = "date",
           errorMessageKey = errorType => s"whenDidEventEnd.unexpectedHospital.end.date.error.$errorType",
-          errorMessageValue = (errorType, args) => messagesForLanguage.errorMessageConstructor(errorType, UnexpectedHospital, args:_*)
+          errorMessageValue = (errorType, args) => messagesForLanguage.errorMessageConstructor(errorType, UnexpectedHospital, args*)
         )
 
         "not bind when the date entered is earlier than the date provided previously" in {

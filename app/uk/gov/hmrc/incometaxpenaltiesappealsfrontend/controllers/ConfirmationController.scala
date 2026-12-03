@@ -20,7 +20,7 @@ import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.config.{AppConfig, ErrorHandler}
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.actions.AuthActions
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html.*
-
+import scala.annotation.unused
 import javax.inject.Inject
 
 
@@ -30,7 +30,7 @@ class ConfirmationController @Inject()(confirmation: ConfirmationView,
                                        override val controllerComponents: MessagesControllerComponents
                                       )(implicit val appConfig: AppConfig) extends BaseUserAnswersController {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit currentUser =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit currentUser =>
     Ok(confirmation(
         currentUser.isAgent,
         currentUser.is2ndStageAppeal))

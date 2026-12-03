@@ -36,7 +36,7 @@ object MultiplePenaltiesHttpParser  extends Logging {
       response.status match {
         case OK =>
           logger.info(s"$startOfLogging Received $OK Response from penalties backend")
-          response.json.validate[MultiplePenaltiesData](MultiplePenaltiesData.format) match {
+          response.json.validate[MultiplePenaltiesData](using MultiplePenaltiesData.format) match {
             case JsSuccess(model, _) => Right(model)
             case _ =>
               PagerDutyHelper.log("MultiplePenaltiesResponseReads", "read", INVALID_JSON_RECEIVED_FROM_PENALTIES)

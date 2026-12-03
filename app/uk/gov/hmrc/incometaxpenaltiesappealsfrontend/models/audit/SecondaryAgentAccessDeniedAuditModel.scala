@@ -19,7 +19,7 @@ package uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.audit
 import play.api.libs.json.{JsValue, Json}
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.models.AuthorisedAndEnrolledAgent
 
-case class SecondaryAgentAccessDeniedAuditModel(request: AuthorisedAndEnrolledAgent[_]) extends AuditModel {
+case class SecondaryAgentAccessDeniedAuditModel(request: AuthorisedAndEnrolledAgent[?]) extends AuditModel {
 
   override val auditType: String = "SecondaryAgentAccessDenied"
   override val detail: JsValue = Json.obj(

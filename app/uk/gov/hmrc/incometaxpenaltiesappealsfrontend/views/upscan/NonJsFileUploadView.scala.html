@@ -35,7 +35,7 @@
         caption: components.PenaltyCaption
 )
 
-@(form: Form[_], upscanFormFields: UploadFormFields, cancelRedirectUrl: String, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages, appConfig: AppConfig)
+@(form: Form[?], upscanFormFields: UploadFormFields, cancelRedirectUrl: String, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages, appConfig: AppConfig)
 
 @defining(if(user.is2ndStageAppeal) ".review" else "") { review =>
     @defining(if(user.isJointAppeal) ".joint" else "") { joint =>

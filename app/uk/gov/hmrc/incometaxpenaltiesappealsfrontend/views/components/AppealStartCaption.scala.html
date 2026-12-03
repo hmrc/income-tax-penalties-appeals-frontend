@@ -19,7 +19,7 @@
 
 @this()
 
-@(confirmationBox: Boolean = false)(implicit messages: Messages, user: CurrentUserRequestWithAnswers[_])
+@(confirmationBox: Boolean = false)(implicit messages: Messages, user: CurrentUserRequestWithAnswers[?])
 
 @captionKey(isLPP: Boolean) = @{
     if(isLPP) "service.lpp.caption" else "service.lsp.caption"

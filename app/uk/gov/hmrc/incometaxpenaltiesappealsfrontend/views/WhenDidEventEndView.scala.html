@@ -30,7 +30,7 @@
         dateInput: components.inputDate,
         caption: components.PenaltyCaption)
 
-@(isAgent: Boolean, reasonableExcuse: ReasonableExcuse,  form: Form[LocalDate], mode: Mode)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(isAgent: Boolean, reasonableExcuse: ReasonableExcuse,  form: Form[LocalDate], mode: Mode)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(Some(titleBuilder(messages(s"whenDidEventEnd.$reasonableExcuse.headingAndTitle"), Some(form))), backLinkEnabled = true, isAgent = isAgent) {
 

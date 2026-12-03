@@ -38,7 +38,7 @@ class NonJsRemoveFileViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
   lazy val messagesApi: MessagesApi = app.injector.instanceOf[MessagesApi]
 
   implicit lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
-  implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+  implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
   object Selectors extends BaseSelectors
 

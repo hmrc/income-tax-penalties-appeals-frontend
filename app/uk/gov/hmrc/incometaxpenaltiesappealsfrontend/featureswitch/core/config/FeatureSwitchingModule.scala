@@ -33,7 +33,7 @@ class FeatureSwitchingModule extends Module with FeatureSwitchRegistry {
     ReasonableExcusesEnabled
   )
 
-  override def bindings(environment: Environment, configuration: Configuration): Seq[Binding[_]] = {
+  override def bindings(environment: Environment, configuration: Configuration): Seq[Binding[?]] = {
     Seq(
       bind[FeatureSwitchRegistry].to(this).eagerly()
     )

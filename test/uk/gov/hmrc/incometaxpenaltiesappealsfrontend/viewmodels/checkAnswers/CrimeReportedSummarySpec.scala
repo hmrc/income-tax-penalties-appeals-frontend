@@ -52,7 +52,7 @@ class CrimeReportedSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
             if (reason != Crime) {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                 CrimeReportedSummary.row() shouldBe None
               }
 
@@ -61,7 +61,7 @@ class CrimeReportedSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
               "there's no answer" should {
 
                 "return None" in {
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP.setAnswer(ReasonableExcusePage, reason))
                   CrimeReportedSummary.row() shouldBe None
                 }
               }
@@ -72,7 +72,7 @@ class CrimeReportedSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                   "must output the expected row with a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       emptyUserAnswersWithLSP
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(CrimeReportedPage, CrimeReportedEnum.yes)
@@ -98,7 +98,7 @@ class CrimeReportedSummarySpec extends AnyWordSpec with Matchers with GuiceOneAp
 
                   "must output the expected row WITHOUT a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       emptyUserAnswersWithLSP
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(CrimeReportedPage, CrimeReportedEnum.yes)

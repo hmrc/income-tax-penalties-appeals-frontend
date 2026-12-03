@@ -31,7 +31,7 @@
         dateInput: components.inputDate,
         caption: components.PenaltyCaption)
 
-@(reasonableExcuse: ReasonableExcuse, form: Form[LocalDate], isLPP: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(reasonableExcuse: ReasonableExcuse, form: Form[LocalDate], isLPP: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(Some(titleBuilder(messages(s"${messageKeyPrefix(reasonableExcuse, isLPP)}.headingAndTitle"), Some(form))), backLinkEnabled = true, isAgent = user.isAgent) {
 

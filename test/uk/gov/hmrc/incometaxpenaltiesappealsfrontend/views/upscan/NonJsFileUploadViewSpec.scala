@@ -52,7 +52,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LSP" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
 
           implicit val messages: Messages = messagesApi.preferred(Seq(Lang(messagesForLanguage.lang.code)))
           implicit val doc: Document = asDocument(uploadFilePage(UploadDocumentForm.form, uploadFields, cancelLink, NormalMode))
@@ -81,7 +81,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LPP (single penalty)" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
             emptyUserAnswersWithLPP
           )
 
@@ -111,7 +111,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LPP (multiple penalty - joint appeal)" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
             emptyUserAnswersWithMultipleLPPs.setAnswer(JointAppealPage, true)
           )
 
@@ -144,7 +144,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LSP" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
             emptyUserAnswersWithLSP2ndStage
           )
 
@@ -174,7 +174,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LPP (single penalty)" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
             emptyUserAnswersWithLPP2ndStage
           )
 
@@ -204,7 +204,7 @@ class NonJsFileUploadViewSpec extends ViewBehaviours with GuiceOneAppPerSuite wi
 
         "the penalty type is LPP (multiple penalties - joint appeal)" when {
 
-          implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+          implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
             emptyUserAnswersWithMultipleLPPs2ndStage.setAnswer(JointAppealPage, true)
           )
 

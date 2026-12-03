@@ -27,7 +27,7 @@ import java.time.LocalDate
 trait Mappings extends Formatters {
 
   protected def text(message: String = "error.required"): FieldMapping[String] =
-    Forms.of(stringFormatter(message))
+    Forms.of(using stringFormatter(message))
 
   protected def localDate(
                            invalidKey: String,
@@ -37,9 +37,9 @@ trait Mappings extends Formatters {
                            futureKey: Option[String] = None,
                            dateNotEqualOrAfterKeyAndCompareDate: Option[(String, LocalDate)] = None,
                            args: Seq[String] = Seq.empty)(implicit messages: Messages, appConfig: AppConfig, timeMachine: TimeMachine): FieldMapping[LocalDate] =
-    Forms.of(new LocalDateFormatter(timeMachine)(invalidKey, allRequiredKey, twoRequiredKey,  requiredKey, futureKey, dateNotEqualOrAfterKeyAndCompareDate, args))
+    Forms.of(using new LocalDateFormatter(timeMachine)(invalidKey, allRequiredKey, twoRequiredKey,  requiredKey, futureKey, dateNotEqualOrAfterKeyAndCompareDate, args))
 
   protected def boolean(requiredKey: String = "error.required",
                         invalidKey: String = "error.boolean"): FieldMapping[Boolean] =
-    of(booleanFormatter(requiredKey, invalidKey))
+    of(using booleanFormatter(requiredKey, invalidKey))
 }

@@ -26,7 +26,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
 
   val invalidChars: String = "コし"
 
-  def mandatoryField(form: Form[_],
+  def mandatoryField(form: Form[?],
                      fieldName: String,
                      requiredError: FormError): Unit = {
 
@@ -46,7 +46,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
 
 
   //scalastyle:off
-  def dateForm(form: Form[_],
+  def dateForm(form: Form[?],
                fieldName: String,
                errorMessageKey: String => String,
                errorMessageValue: (String, Seq[String]) => String)(implicit messages: Messages, messagesForLanguage: i18n): Unit = {
@@ -79,7 +79,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
           message = errorMessageKey("notInFuture"),
           args = Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year)
         )
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("notInFuture", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("notInFuture", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
       }
 
       "the date is not valid" in {
@@ -93,7 +93,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("invalid"), Seq())
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("invalid", Seq())
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq())
       }
 
       "the date contains strings instead of numbers" in {
@@ -107,7 +107,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("invalid"), Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("invalid", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
       }
 
       "the date contains negative numbers" in {
@@ -121,7 +121,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("invalid"), Seq(messagesForLanguage.day, messagesForLanguage.month,messagesForLanguage.year))
-        messages(error.message, error.args: _*) shouldBe errorMessageValue("invalid", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
       }
 
       "the date day field contains special characters" in {
@@ -135,7 +135,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("invalid"), Seq())
-        messages(error.message, error.args: _*) shouldBe errorMessageValue("invalid", Seq())
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq())
       }
 
       "the date month field contains special characters" in {
@@ -149,7 +149,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.month", errorMessageKey("invalid"), Seq())
-        messages(error.message, error.args: _*) shouldBe errorMessageValue("invalid", Seq())
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq())
       }
 
       "the date year field contains special characters" in {
@@ -163,7 +163,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.year", errorMessageKey("invalid"), Seq())
-        messages(error.message, error.args: _*) shouldBe errorMessageValue("invalid", Seq())
+        messages(error.message, error.args*) shouldBe errorMessageValue("invalid", Seq())
       }
 
       "the date has no day" in {
@@ -177,7 +177,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("required"), Seq(messagesForLanguage.day))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.day))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.day))
       }
 
       "the date has no month" in {
@@ -191,7 +191,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.month", errorMessageKey("required"), Seq(messagesForLanguage.month))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.month))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.month))
       }
 
       "the date has no year" in {
@@ -205,7 +205,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.year", errorMessageKey("required"), Seq(messagesForLanguage.year))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required", Seq(messagesForLanguage.year))
       }
 
       "the date has a day but no month and year" in {
@@ -219,7 +219,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.month", errorMessageKey("required.two"), Seq(messagesForLanguage.month, messagesForLanguage.year))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.month, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.month, messagesForLanguage.year))
       }
 
       "the date has a month but no day and year" in {
@@ -233,7 +233,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("required.two"), Seq(messagesForLanguage.day, messagesForLanguage.year))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.day, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.day, messagesForLanguage.year))
       }
 
       "the date has a year but no day and month" in {
@@ -247,7 +247,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("required.two"), Seq(messagesForLanguage.day, messagesForLanguage.month))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.day, messagesForLanguage.month))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required.two", Seq(messagesForLanguage.day, messagesForLanguage.month))
       }
 
       "the date has no values" in {
@@ -261,7 +261,7 @@ trait FormBehaviours extends AnyWordSpec with Matchers {
         result.errors.size shouldBe 1
         val error = result.errors.head
         error shouldBe FormError(s"$fieldName.day", errorMessageKey("required.all"), Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
-        messages(error.message, error.args:_*) shouldBe errorMessageValue("required.all", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
+        messages(error.message, error.args*) shouldBe errorMessageValue("required.all", Seq(messagesForLanguage.day, messagesForLanguage.month, messagesForLanguage.year))
       }
     }
   }

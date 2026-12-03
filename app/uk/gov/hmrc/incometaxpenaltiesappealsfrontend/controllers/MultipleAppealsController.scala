@@ -24,6 +24,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html.MultipleAppealsV
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
+import scala.annotation.unused
 
 
 class MultipleAppealsController @Inject()(multipleAppeals: MultipleAppealsView,
@@ -32,11 +33,11 @@ class MultipleAppealsController @Inject()(multipleAppeals: MultipleAppealsView,
                                           override val errorHandler: ErrorHandler
                                             )(implicit ec: ExecutionContext, val appConfig: AppConfig) extends BaseUserAnswersController {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
       Future(Ok(multipleAppeals(user.isAgent, isSecondStageAppeal = user.is2ndStageAppeal)))
   }
 
-  def submit(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUser(isAgent) { implicit user  =>
+  def submit(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUser(isAgent) { implicit user  =>
       Redirect(routes.ReasonableExcuseController.onPageLoad(isAgent = user.isAgent, NormalMode))
   }
 }
