@@ -50,10 +50,9 @@ object MessageCountHttpParser extends Logging {
         case OK =>
           response.json.validate[MessageCount] match {
             case JsSuccess(model, _) =>
-              logger.info(s"[GetMessageCount][read] Successful call to retrieve messages count, count was: ${model.count}.")
+              logger.debug(s"[GetMessageCount][read] Successful call to retrieve messages count, count was: ${model.count}.")
               Right(model)
-            case JsError(errors) =>
-              logger.debug("[GetMessageCount][read] Failed to parse messages count response from message-frontend to MessageCount model")
+            case JsError(_) =>
               logger.error("[GetMessageCount][read] Failed to parse messages count response from message-frontend to MessageCount model")
               PagerDutyHelper.log("GetMessageCount", "read", INVALID_JSON_RECEIVED_FROM_MESSAGE_FRONTEND)
               Left(MessagesCountResponseMalformed)

@@ -31,16 +31,20 @@ trait UpscanInitiateHttpParser extends Logging {
       response.status match {
         case OK =>
           response.json.validate[UpscanInitiateResponse] match {
-            case JsSuccess(model, _) => Right(model)
+            case JsSuccess(model, _) =>
+              logger.debug("[UpscanInitiateHttpParser][read] Successfully initiated Upscan upload")
+              Right(model)
             case _ =>
+              logger.error("[UpscanInitiateHttpParser][read] Failed to parse Upscan initiate response")
               PagerDutyHelper.log("UpscanInitiateHttpParser", "read", INVALID_JSON_RECEIVED_FROM_UPSCAN, Map("journeyId" -> journeyId))
               Left(InvalidJson)
           }
         case BAD_REQUEST =>
-          logger.debug("[UpScanInitiateResponseReads][read] Bad request returned")
+          logger.error("[UpscanInitiateHttpParser][read] Bad request returned")
           PagerDutyHelper.log("UpscanInitiateHttpParser", "read", RECEIVED_4XX_FROM_UPSCAN, Map("journeyId" -> journeyId))
           Left(BadRequest)
         case status =>
+          logger.error(s"[UpscanInitiateHttpParser][read] Unexpected response, status $status returned")
           PagerDutyHelper.logStatusCode("UpscanInitiateHttpParser", "read", status, Map("journeyId" -> journeyId))(RECEIVED_4XX_FROM_UPSCAN, RECEIVED_5XX_FROM_UPSCAN)
           Left(UnexpectedFailure(status, s"Unexpected response, status $status returned"))
       }

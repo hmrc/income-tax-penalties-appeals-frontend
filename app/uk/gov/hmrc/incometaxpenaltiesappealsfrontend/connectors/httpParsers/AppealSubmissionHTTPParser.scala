@@ -33,10 +33,11 @@ object AppealSubmissionHTTPParser extends Logging {
     def read(method: String, url: String, response: HttpResponse): AppealSubmissionResponse = {
       response.status match {
         case OK | MULTI_STATUS =>
-          logger.info(s"$startOfLogging Received ${response.status} Response from penalties backend")
+          logger.debug(s"$startOfLogging Received ${response.status} Response from penalties backend")
           response.json.validate[AppealSubmissionResponseModel] match {
             case JsSuccess(model, _) => Right(model)
             case _ =>
+              logger.error(s"$startOfLogging Failed to parse appeal submission response")
               PagerDutyHelper.log("AppealSubmissionReads", "read", INVALID_JSON_RECEIVED_FROM_PENALTIES)
               Left(InvalidJson)
           }
@@ -45,7 +46,7 @@ object AppealSubmissionHTTPParser extends Logging {
           Left(UnexpectedFailure(CONFLICT, response.body))
         case status =>
           PagerDutyHelper.logStatusCode("AppealSubmissionReads", "read", status)(RECEIVED_4XX_FROM_PENALTIES, RECEIVED_5XX_FROM_PENALTIES)
-          logger.warn(s"$startOfLogging Unexpected response, status $status returned")
+          logger.error(s"$startOfLogging Unexpected response, status $status returned")
           Left(UnexpectedFailure(status, response.body))
       }
     }
