@@ -35,10 +35,11 @@ object MultiplePenaltiesHttpParser  extends Logging {
     def read(method: String, url: String, response: HttpResponse): MultiplePenaltiesResponse = {
       response.status match {
         case OK =>
-          logger.info(s"$startOfLogging Received $OK Response from penalties backend")
+          logger.debug(s"$startOfLogging Received $OK Response from penalties backend")
           response.json.validate[MultiplePenaltiesData](using MultiplePenaltiesData.format) match {
             case JsSuccess(model, _) => Right(model)
             case _ =>
+              logger.error(s"$startOfLogging Failed to parse multiple penalties response")
               PagerDutyHelper.log("MultiplePenaltiesResponseReads", "read", INVALID_JSON_RECEIVED_FROM_PENALTIES)
               Left(InvalidJson)
           }
@@ -50,7 +51,7 @@ object MultiplePenaltiesHttpParser  extends Logging {
           Left(UnexpectedFailure(CONFLICT, response.body))
         case status =>
           PagerDutyHelper.logStatusCode("MultiplePenaltiesResponseReads", "read", status)(RECEIVED_4XX_FROM_PENALTIES, RECEIVED_5XX_FROM_PENALTIES)
-          logger.warn(s"$startOfLogging Unexpected response, status $status returned")
+          logger.error(s"$startOfLogging Unexpected response, status $status returned")
           Left(UnexpectedFailure(status, s"Unexpected response, status $status returned"))
       }
     }

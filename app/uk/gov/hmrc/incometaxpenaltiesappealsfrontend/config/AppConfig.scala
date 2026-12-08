@@ -164,4 +164,6 @@ class AppConfig @Inject()(val config: Configuration, servicesConfig: ServicesCon
   
   val reasonableExcuseUrl: String = "https://www.gov.uk/tax-appeals/reasonable-excuses"
 
+  val agentGuidanceUrl: String = "https://www.gov.uk/guidance/choose-agents-for-making-tax-digital-for-income-tax"
+
 }

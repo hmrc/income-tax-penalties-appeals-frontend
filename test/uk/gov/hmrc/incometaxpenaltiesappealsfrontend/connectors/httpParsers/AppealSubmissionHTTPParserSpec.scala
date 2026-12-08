@@ -33,7 +33,7 @@ class AppealSubmissionHTTPParserSpec extends AnyWordSpec with Matchers with Mock
   private val sensitiveBody = "PERSONAL_DATA_SHOULD_NOT_BE_LOGGED"
 
   "AppealSubmissionReads" should {
-    "log successful responses at INFO and parse OK and MULTI_STATUS responses" in {
+    "log successful responses at DEBUG and parse OK and MULTI_STATUS responses" in {
       Seq(OK, MULTI_STATUS).foreach { status =>
         val response = mock[HttpResponse]
         val expected = AppealSubmissionResponseModel(Some("REV-1234"), status)
@@ -42,8 +42,19 @@ class AppealSubmissionHTTPParserSpec extends AnyWordSpec with Matchers with Mock
 
         withCaptureOfLoggingFrom(parserLogger) { logs =>
           AppealSubmissionHTTPParser.AppealSubmissionReads.read("POST", "/appeals", response) shouldBe Right(expected)
-          logs.exists(log => log.getLevel == Level.INFO && log.getMessage.contains(s"Received $status Response")) shouldBe true
+          logs.exists(log => log.getLevel == Level.DEBUG && log.getMessage.contains(s"Received $status Response")) shouldBe true
         }
+      }
+    }
+
+    "log invalid JSON responses at ERROR" in {
+      val response = mock[HttpResponse]
+      (() => response.status).expects().returning(OK).twice()
+      (() => response.json).expects().returning(Json.obj("invalid" -> "payload"))
+
+      withCaptureOfLoggingFrom(parserLogger) { logs =>
+        AppealSubmissionHTTPParser.AppealSubmissionReads.read("POST", "/appeals", response) shouldBe Left(InvalidJson)
+        logs.exists(log => log.getLevel == Level.ERROR && log.getMessage.contains("Failed to parse appeal submission response")) shouldBe true
       }
     }
 
@@ -60,7 +71,7 @@ class AppealSubmissionHTTPParserSpec extends AnyWordSpec with Matchers with Mock
       }
     }
 
-    "warn on unexpected statuses without logging the backend response body" in {
+    "log error on unexpected statuses without logging the backend response body" in {
       val response = mock[HttpResponse]
       (() => response.status).expects().returning(INTERNAL_SERVER_ERROR)
       (() => response.body).expects().returning(sensitiveBody)
@@ -68,7 +79,7 @@ class AppealSubmissionHTTPParserSpec extends AnyWordSpec with Matchers with Mock
       withCaptureOfLoggingFrom(parserLogger) { logs =>
         AppealSubmissionHTTPParser.AppealSubmissionReads.read("POST", "/appeals", response) shouldBe
           Left(UnexpectedFailure(INTERNAL_SERVER_ERROR, sensitiveBody))
-        logs.exists(log => log.getLevel == Level.WARN && log.getMessage.contains(s"status $INTERNAL_SERVER_ERROR returned")) shouldBe true
+        logs.exists(log => log.getLevel == Level.ERROR && log.getMessage.contains(s"status $INTERNAL_SERVER_ERROR returned")) shouldBe true
         logs.exists(_.getMessage.contains(sensitiveBody)) shouldBe false
       }
     }
