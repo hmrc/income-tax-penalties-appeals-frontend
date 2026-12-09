@@ -31,10 +31,10 @@
         caption: components.PenaltyCaption)
 
 @(
-        form: Form[_],
+        form: Form[?],
         isAgent: Boolean,
         mode: Mode
-)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(Some(titleBuilder(messages("hasHospitalStayEnded.headingAndTitle"), Some(form))), backLinkEnabled = true, isAgent = isAgent) {
 

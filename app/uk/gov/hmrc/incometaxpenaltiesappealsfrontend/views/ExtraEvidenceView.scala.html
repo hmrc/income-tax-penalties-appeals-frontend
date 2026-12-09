@@ -34,12 +34,12 @@
         caption: components.PenaltyCaption
 )
 
-@(form: Form[_],
+@(form: Form[?],
         isAgent: Boolean,
         is2ndStageAppeal: Boolean,
         isAppealingMultipleLPPs: Boolean,
         mode: Mode
-)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @layout(pageTitle = Some(titleBuilder(messages(s"extraEvidence.headingAndTitle${messageKeyPrefix(isAppealingMultipleLPPs, is2ndStageAppeal)}"), Some(form))), backLinkEnabled = true, isAgent = isAgent) {
 

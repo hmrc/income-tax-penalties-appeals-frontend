@@ -35,4 +35,4 @@ class MongoFileUploadJourneyConnection @Inject()(mongoComponent: MongoComponent,
     ttl = appConfig.mongoTTL,
     timestampSupport = timestampSupport,
     cacheIdType = CacheIdType.SimpleCacheId
-  )(ec)
+  )(using ec)

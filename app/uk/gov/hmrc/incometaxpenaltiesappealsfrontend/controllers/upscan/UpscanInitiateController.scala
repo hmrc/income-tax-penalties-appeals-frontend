@@ -20,7 +20,7 @@ import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.pattern.after
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.config.{AppConfig, ErrorHandler}
-import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.{BaseUserAnswersController, routes as appealsRouts}
+import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.BaseUserAnswersController
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.actions.AuthActions
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.models.CurrentUserRequestWithAnswers
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.forms.upscan.UploadDocumentForm
@@ -59,7 +59,7 @@ class UpscanInitiateController @Inject()(nonJsFileUpload: NonJsFileUploadView,
 
   }
   private def withFileUploadFormFields(mode: Mode, key: Option[String])(f: UploadFormFields => Future[Result])
-                                      (implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] =
+                                      (implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] =
     key.fold(initiateNewUpload(mode)(f)) { fileReference =>
       logger.info(s"[UpscanInitiateController][withFileUploadFormFields] Attempting to retrieve existing form fields for fileReference: $fileReference, journeyId: ${user.journeyId}")
       for {
@@ -70,7 +70,7 @@ class UpscanInitiateController @Inject()(nonJsFileUpload: NonJsFileUploadView,
     }
 
   private def initiateNewUpload(mode: Mode)(f: UploadFormFields => Future[Result])
-                               (implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] = {
+                               (implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] = {
     logger.info(s"[UpscanInitiateController][initiateNewUpload] Initiating new file upload for journeyId: ${user.journeyId}")
     upscanService.initiateNewFileUpload(user.journeyId, user.isAgent, user.is2ndStageAppeal, mode).flatMap { upscanResponse =>
       f(upscanResponse.uploadRequest)

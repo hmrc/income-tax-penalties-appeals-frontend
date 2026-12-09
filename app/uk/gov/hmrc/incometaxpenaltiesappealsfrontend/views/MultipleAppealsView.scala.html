@@ -27,7 +27,7 @@
         caption: components.PenaltyCaption
 )
 
-@(isAgent: Boolean, isSecondStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(isAgent: Boolean, isSecondStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 @appealStage = {@if(isSecondStageAppeal) {.review} else {}}
 
 @layout(Some(titleBuilder(messages(s"multipleAppeals.headingAndTitle$appealStage"))), backLinkEnabled = true, isAgent = isAgent) {

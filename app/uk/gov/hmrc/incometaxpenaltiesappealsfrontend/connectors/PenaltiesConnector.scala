@@ -75,7 +75,7 @@ class PenaltiesConnector @Inject()(httpClient: HttpClientV2,
     logger.debug(s"$startOfLogMsg Calling penalties backend")
     httpClient
       .get(url"${appConfig.multiplePenaltyDataUrl(penaltyId, nino)}")
-      .execute[MultiplePenaltiesResponse](MultiplePenaltiesResponseReads, ec)
+      .execute[MultiplePenaltiesResponse](using MultiplePenaltiesResponseReads, ec)
   }
 
   def submitAppeal(appealSubmission: AppealSubmission, nino: String, isLPP: Boolean,

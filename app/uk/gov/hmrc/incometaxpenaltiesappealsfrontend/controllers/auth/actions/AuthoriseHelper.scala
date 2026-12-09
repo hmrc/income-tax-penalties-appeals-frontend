@@ -24,6 +24,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.config.{AppConfig, ErrorHan
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.utils.EnrolmentUtil.agentEnrolmentKey
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.routes
 import scala.concurrent.{ExecutionContext, Future}
+import scala.annotation.unused
 
 trait AuthoriseHelper {
 
@@ -32,8 +33,8 @@ trait AuthoriseHelper {
 
   def handleAuthFailure(authorisationException: AuthorisationException,
                         isAgent: Boolean)
-                       (implicit rh: RequestHeader,
-                        ec: ExecutionContext,
+                       (implicit @unused rh: RequestHeader,
+                        @unused ec: ExecutionContext,
                         logger: Logger): Future[Result] = {
     authorisationException match {
       case _: BearerTokenExpired =>

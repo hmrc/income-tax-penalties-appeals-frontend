@@ -33,7 +33,7 @@ trait BaseUserAnswersController extends FrontendBaseController with I18nSupport 
   val errorHandler: ErrorHandler
 
   def withAnswer[A](page: Page[A])(f: A => Future[Result])
-                   (implicit user: CurrentUserRequestWithAnswers[_], reads: Reads[A], ec: ExecutionContext): Future[Result] =
+                   (implicit user: CurrentUserRequestWithAnswers[?], reads: Reads[A], ec: ExecutionContext): Future[Result] =
     user.userAnswers.getAnswer[A](page) match {
       case Some(value) => f(value)
       case None =>
@@ -42,6 +42,6 @@ trait BaseUserAnswersController extends FrontendBaseController with I18nSupport 
         errorHandler.internalServerErrorTemplate.map(InternalServerError(_))
     }
 
-  def fillForm[A](form: Form[A], page: Page[A])(implicit user: CurrentUserRequestWithAnswers[_], reads: Reads[A]): Form[A] =
+  def fillForm[A](form: Form[A], page: Page[A])(implicit user: CurrentUserRequestWithAnswers[?], reads: Reads[A]): Form[A] =
     user.userAnswers.getAnswer(page).fold(form)(form.fill)
 }

@@ -57,10 +57,10 @@ class ReasonableExcuseController @Inject()(reasonableExcuse: ReasonableExcuseVie
     )
   }
 
-  private def renderView(status: Status, form: Form[_], mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] =
+  private def renderView(status: Status, form: Form[?], mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] =
     Future(status(reasonableExcuse(user.isAgent, form, mode)))
 
-  private def updateUserAnswersAndRedirect(newAnswer: ReasonableExcuse, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] = {
+  private def updateUserAnswersAndRedirect(newAnswer: ReasonableExcuse, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] = {
     val maybeExistingAnswer = user.userAnswers.getAnswer(ReasonableExcusePage)
     val updatedAnswers = maybeExistingAnswer match {
       case Some(existingAnswer) if existingAnswer != newAnswer =>

@@ -29,7 +29,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object WhatCausedYouToMissDeadlineSummary extends SummaryListRowHelper with DateFormatter {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(user.isAgent) {
       WhatCausedYouToMissDeadlinePage.value.map { cause =>
         summaryListRow(

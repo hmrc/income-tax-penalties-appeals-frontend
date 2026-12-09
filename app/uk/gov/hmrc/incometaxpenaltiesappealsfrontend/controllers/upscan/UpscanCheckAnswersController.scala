@@ -69,7 +69,7 @@ class UpscanCheckAnswersController @Inject()(nonJsCheckAnswers: NonJsUploadCheck
     }
   }
 
-  private def onwardRoute(uploadFile: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_]): Result =
+  private def onwardRoute(uploadFile: Boolean, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?]): Result =
     if(uploadFile) {
       Redirect(routes.UpscanInitiateController.onPageLoad(isAgent = user.isAgent, is2ndStageAppeal = user.is2ndStageAppeal, mode = mode))
     } else {
@@ -86,7 +86,7 @@ class UpscanCheckAnswersController @Inject()(nonJsCheckAnswers: NonJsUploadCheck
     }
 
   private def withNonEmptyReadyFiles(mode: Mode)(f: Seq[UploadJourney] => Result)
-                                    (implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] =
+                                    (implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] =
     upscanService.getAllReadyFiles(user.journeyId).map {
       case files if files.nonEmpty =>
         f(files)

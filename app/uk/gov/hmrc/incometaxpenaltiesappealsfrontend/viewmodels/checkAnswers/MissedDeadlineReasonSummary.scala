@@ -29,7 +29,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object MissedDeadlineReasonSummary extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(ReasonableExcusePage.value.contains(Other))(MissedDeadlineReasonPage.value.map { reason =>
       val infix =
         (user.is2ndStageAppeal, user.isLPP, user.isJointAppeal) match {

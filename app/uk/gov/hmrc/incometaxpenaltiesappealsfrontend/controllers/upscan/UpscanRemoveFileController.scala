@@ -28,6 +28,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.services.UpscanService
 import play.api.Logging
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.viewmodels.UploadedFilesViewModel
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html.upscan.NonJsRemoveFileView
+import scala.annotation.unused
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -39,7 +40,7 @@ class UpscanRemoveFileController @Inject()(nonJsRemoveFile: NonJsRemoveFileView,
                                            override val controllerComponents: MessagesControllerComponents
                                           )(implicit ec: ExecutionContext) extends BaseUserAnswersController with Logging {
 
-  def onPageLoad(fileReference: String, index: Int, isAgent: Boolean, is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
+  def onPageLoad(fileReference: String, index: Int, isAgent: Boolean, @unused is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent).async { implicit user =>
     renderView(Ok, UploadRemoveFileForm.form(), fileReference, index, mode)
   }
 
@@ -61,7 +62,7 @@ class UpscanRemoveFileController @Inject()(nonJsRemoveFile: NonJsRemoveFileView,
     )
   }
 
-  private def renderView(status: Status, form: Form[_], fileReference: String, index: Int, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[_]): Future[Result] =
+  private def renderView(status: Status, form: Form[?], fileReference: String, index: Int, mode: Mode)(implicit user: CurrentUserRequestWithAnswers[?]): Future[Result] =
     upscanService.getFile(user.journeyId, fileReference).map(_.flatMap(UploadedFilesViewModel(_, index))).map {
       case Some(viewModel) =>
         status(nonJsRemoveFile(form, viewModel, routes.UpscanRemoveFileController.onSubmit(fileReference, index, user.isAgent, user.is2ndStageAppeal, mode = mode)))

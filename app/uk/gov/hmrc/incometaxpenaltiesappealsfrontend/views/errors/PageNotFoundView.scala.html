@@ -28,7 +28,7 @@ h1: components.H1,
 link: components.Link
 )
 
-@(isAgent: Boolean)(implicit user: CurrentUserRequest[_], messages: Messages, appConfig: AppConfig)
+@(isAgent: Boolean)(implicit user: CurrentUserRequest[?], messages: Messages, appConfig: AppConfig)
 
 @layout(Some(titleBuilder(messages("page.not.found.headingAndTitle"))), backLinkEnabled = false, isAgent = isAgent) {
 

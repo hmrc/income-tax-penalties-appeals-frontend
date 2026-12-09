@@ -29,7 +29,7 @@ class MessageCountConnector @Inject()(httpClient: HttpClientV2,
   def getMessageCount()(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[GetMessageCountResponse] = {
     implicit val hcwc: HeaderCarrier = hc.copy(extraHeaders = hc.headers(Seq(play.api.http.HeaderNames.COOKIE)))
     httpClient
-      .get(url"${appConfig.messagesFrontendBaseUrl}/messages/count?read=No")(hcwc)
+      .get(url"${appConfig.messagesFrontendBaseUrl}/messages/count?read=No")(using hcwc)
       .execute[GetMessageCountResponse]
   }
 }

@@ -44,7 +44,7 @@ class CheckYourAnswersViewSpec extends ViewBehaviours with GuiceOneAppPerSuite w
 
       "rendering for a 1st Stage Appeal" should {
 
-        implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+        implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
         implicit val messages: Messages = messagesApi.preferred(Seq(Lang(messagesForLanguage.lang.code)))
         implicit val doc: Document = asDocument(view(Seq.empty[UploadJourney]))
@@ -60,7 +60,7 @@ class CheckYourAnswersViewSpec extends ViewBehaviours with GuiceOneAppPerSuite w
 
       "rendering for a 2nd Stage Appeal (Review)" should {
 
-        implicit lazy val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+        implicit lazy val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
           emptyUserAnswers.setAnswerForKey(IncomeTaxSessionKeys.penaltyData, penaltyDataLPP.copy(is2ndStageAppeal = true))
         )
 

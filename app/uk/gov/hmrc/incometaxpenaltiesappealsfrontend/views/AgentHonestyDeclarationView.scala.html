@@ -31,7 +31,7 @@
         caption: components.PenaltyCaption
 )
 
-@(isAgent: Boolean, reasonableExcuse: ReasonableExcuse, isLPP: Boolean, whoPlannedToSubmit: Option[AgentClientEnum.Value], whatCausedYouToMissDeadline: Option[AgentClientEnum.Value], is2ndStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+@(isAgent: Boolean, reasonableExcuse: ReasonableExcuse, isLPP: Boolean, whoPlannedToSubmit: Option[AgentClientEnum.Value], whatCausedYouToMissDeadline: Option[AgentClientEnum.Value], is2ndStageAppeal: Boolean)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @whoPlannedToSubmitText = {@if(whoPlannedToSubmit == Option(AgentClientEnum.client)) {clientPlanned} else {agentPlanned}}
 

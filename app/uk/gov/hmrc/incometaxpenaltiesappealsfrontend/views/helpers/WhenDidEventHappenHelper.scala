@@ -19,14 +19,15 @@ package uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.models.CurrentUserRequestWithAnswers
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.ReasonableExcuse
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.ReasonableExcuse.{Health, Other}
+import scala.annotation.unused
 
 trait WhenDidEventHappenHelper {
 
-  def healthHeading(isLPP: Boolean)(implicit user: CurrentUserRequestWithAnswers[_]): String = {
+  def healthHeading(isLPP: Boolean)(implicit @unused user: CurrentUserRequestWithAnswers[?]): String = {
     s"whenDidEventHappen.health${if(isLPP) ".lpp" else ".lsp"}.headingAndTitle"
   }
 
-  def messageKeyPrefix(reason: ReasonableExcuse, isLPP: Boolean)(implicit user: CurrentUserRequestWithAnswers[_]): String = {
+  def messageKeyPrefix(reason: ReasonableExcuse, isLPP: Boolean)(implicit @unused user: CurrentUserRequestWithAnswers[?]): String = {
     // messageKeyPrefix is used in WhenDidEventHappenForm and in WhenDidEventHappenSummary, the form needs to have a different message key for the error messages than the summary does for the label when the reason is Other or Health, as the summary needs to use the heading and title message key which includes the reason in it
     if (reason != Other && reason != Health) s"whenDidEventHappen.$reason" else {
       s"whenDidEventHappen.$reason${if (isLPP) ".lpp" else ".lsp"}"

@@ -47,16 +47,16 @@ object FireOrFloodAppealInformation {
       model.lateAppealReason.map("lateAppealReason" -> _),
       model.isClientResponsibleForSubmission.map("isClientResponsibleForSubmission" -> _),
       model.isClientResponsibleForLateSubmission.map("isClientResponsibleForLateSubmission" -> _)
-    ).flatten: _*)
+    ).flatten*)
   }
 
   val auditWrites: Writes[FireOrFloodAppealInformation] = Writes { model =>
-    Json.toJson(model.asInstanceOf[AppealInformation])(AppealInformation.auditWrites).as[JsObject] ++ Json.obj(
+    Json.toJson(model.asInstanceOf[AppealInformation])(using AppealInformation.auditWrites).as[JsObject] ++ Json.obj(
       Seq[Option[(String, JsValueWrapper)]](
         Some("startDateOfEvent" -> model.startDateOfEvent.toLocalDate),
         Some("submittedAppealLate" -> model.lateAppeal),
         model.lateAppealReason.map("lateAppealReason" -> _)
-      ).flatten:_*
+      ).flatten*
     )
   }
 }

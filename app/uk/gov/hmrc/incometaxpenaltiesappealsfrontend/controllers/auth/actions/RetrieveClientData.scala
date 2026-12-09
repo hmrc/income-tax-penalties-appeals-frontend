@@ -46,7 +46,7 @@ class RetrieveClientData @Inject()(sessionDataConnector: IncomeTaxSessionDataCon
       implicit val hc: HeaderCarrier = HeaderCarrierConverter
         .fromRequestAndSession(request, request.session)
 
-      sessionDataConnector.getSessionData()(hc, executionContext).flatMap {
+      sessionDataConnector.getSessionData()(using hc, executionContext).flatMap {
         case Right(Some(sessionData)) => Future.successful(
           Right(AuthorisedAndEnrolledAgent(sessionData, request.arn))
         )

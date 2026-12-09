@@ -27,6 +27,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.NormalMode
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.utils.TimeMachine
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html.{AppealStartView, ReviewAppealStartView}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import scala.annotation.unused
 
 import javax.inject.Inject
 
@@ -36,21 +37,21 @@ class AppealStartController @Inject()(appealStart: AppealStartView,
                                       override val controllerComponents: MessagesControllerComponents
                                      )(implicit timeMachine: TimeMachine, val appConfig: AppConfig) extends FrontendBaseController with I18nSupport with FeatureSwitching {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
     Ok(
       if(user.is2ndStageAppeal) renderReviewAppeal()
       else renderAppealStartAppeal()
     )
   }
 
-  private def renderReviewAppeal()(implicit user: CurrentUserRequestWithAnswers[_]): Html =
+  private def renderReviewAppeal()(implicit user: CurrentUserRequestWithAnswers[?]): Html =
     reviewAppealStartView(
       if(user.isLPP && user.hasMultipleLPPs) routes.JointAppealController.onPageLoad(isAgent = user.isAgent, is2ndStageAppeal = user.is2ndStageAppeal, mode = NormalMode)
       else if(user.isAgent && !user.isLPP && user.whoPlannedToSubmit.isEmpty) routes.WhoPlannedToSubmitController.onPageLoad(mode = NormalMode)
       else routes.ReasonableExcuseController.onPageLoad(isAgent = user.isAgent, NormalMode)
     )
 
-  private def renderAppealStartAppeal()(implicit user: CurrentUserRequestWithAnswers[_]): Html = {
+  private def renderAppealStartAppeal()(implicit user: CurrentUserRequestWithAnswers[?]): Html = {
     val redirect =
       (user.isAgent, user.isLPP, user.hasMultipleLPPs) match {
         case (true, false, _) => routes.WhoPlannedToSubmitController.onPageLoad(mode = NormalMode)

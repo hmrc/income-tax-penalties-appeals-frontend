@@ -29,7 +29,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.helpers.SummaryListRo
 
 object CrimeReportedSummary extends SummaryListRowHelper {
 
-  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(ReasonableExcusePage.value.contains(Crime)) {
       CrimeReportedPage.value.map { crimeReported =>
         summaryListRow(

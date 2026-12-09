@@ -57,7 +57,7 @@ class InitialisationController @Inject()(val authActions: AuthActions,
   private def storyPenaltyDataAndRedirect(penaltyId: String,
                                           is2ndStageAppeal: Boolean,
                                           appealModel: AppealData,
-                                          multiPenaltiesModel: Option[MultiplePenaltiesData])(implicit user: CurrentUserRequest[_]): Future[Result] = {
+                                          multiPenaltiesModel: Option[MultiplePenaltiesData])(implicit user: CurrentUserRequest[?]): Future[Result] = {
 
     val journeyId = uuid.generateUUID
     logger.debug("[InitialisationController][onPageLoad] Starting appeal journey")

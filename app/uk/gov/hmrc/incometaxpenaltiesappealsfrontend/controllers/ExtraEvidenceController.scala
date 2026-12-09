@@ -29,7 +29,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html._
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
-
+import scala.annotation.unused
 
 class ExtraEvidenceController @Inject()(extraEvidence: ExtraEvidenceView,
                                         val authActions: AuthActions,
@@ -39,7 +39,7 @@ class ExtraEvidenceController @Inject()(extraEvidence: ExtraEvidenceView,
                                         override val controllerComponents: MessagesControllerComponents
                                        )(implicit ec: ExecutionContext, timeMachine: TimeMachine, appConfig: AppConfig) extends BaseUserAnswersController {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean, mode: Mode): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
     Ok(extraEvidence(
       form = fillForm(ExtraEvidenceForm.form(is2ndStageAppeal), ExtraEvidencePage),
       isAgent = user.isAgent,

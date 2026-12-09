@@ -53,7 +53,7 @@ class UserAnswersAction @Inject()(sessionService: UserAnswersService,
                 if (storedAnswers.getAnswerForKey[Boolean]("appealReasons.hasAppealBeenSubmitted").contains(true) && !isConfirmationPage && !isAppealDetailsPage) {
                   Future.successful(Left(Redirect(ConfirmationController.onPageLoad(isAgent = request.isAgent, is2ndStageAppeal = penaltyData.is2ndStageAppeal))))
                 } else {
-                  Future(Right(CurrentUserRequestWithAnswers(storedAnswers, penaltyData)(request)))
+                  Future(Right(CurrentUserRequestWithAnswers(storedAnswers, penaltyData)(using request)))
                 }
               case None =>
                 logger.warn("[DataRetrievalActionImpl][refine] No Penalty Appeal Data found in User Answers")
@@ -66,7 +66,7 @@ class UserAnswersAction @Inject()(sessionService: UserAnswersService,
         }.recoverWith {
           case e =>
             logger.error(s"[DataRetrievalActionImpl][refine] Failed to query mongo for journey data, exception type: ${e.getClass.getSimpleName}")
-            errorHandler.internalServerErrorTemplate(request).map(page => Left(InternalServerError(page)))
+            errorHandler.internalServerErrorTemplate(using request).map(page => Left(InternalServerError(page)))
         }
       }
 

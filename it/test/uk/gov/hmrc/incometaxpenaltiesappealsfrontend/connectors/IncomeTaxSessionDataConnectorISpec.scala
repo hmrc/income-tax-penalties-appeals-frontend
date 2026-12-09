@@ -40,7 +40,7 @@ class IncomeTaxSessionDataConnectorISpec extends ComponentSpecHelper with LogCap
   implicit val hc: HeaderCarrier = HeaderCarrier()
   implicit val ec: ExecutionContext = scala.concurrent.ExecutionContext.global
 
-  implicit val user: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswers)
+  implicit val user: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswers)
 
   override def beforeEach(): Unit = {
     super.beforeEach()

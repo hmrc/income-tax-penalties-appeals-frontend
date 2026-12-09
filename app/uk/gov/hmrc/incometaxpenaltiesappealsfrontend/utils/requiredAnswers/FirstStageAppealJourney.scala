@@ -24,7 +24,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.pages.*
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.utils.TimeMachine
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.utils.requiredAnswers.CYAJourneyStep.*
 
-case class FirstStageAppealJourney(user: CurrentUserRequestWithAnswers[_], fileUploadCount: Int)(implicit val tm: TimeMachine, val appConfig: AppConfig) extends RequiredAnswersJourney(user) {
+case class FirstStageAppealJourney(user: CurrentUserRequestWithAnswers[?], fileUploadCount: Int)(implicit val tm: TimeMachine, val appConfig: AppConfig) extends RequiredAnswersJourney(user) {
 
   override def startPage: CYAJourneyStep = reasonableExcuse
 

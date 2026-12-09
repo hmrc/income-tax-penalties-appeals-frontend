@@ -53,11 +53,11 @@ object HealthAppealInformation {
       model.endDateOfEvent.map("endDateOfEvent" -> _),
       model.isClientResponsibleForSubmission.map("isClientResponsibleForSubmission" -> _),
       model.isClientResponsibleForLateSubmission.map("isClientResponsibleForLateSubmission" -> _)
-    ).flatten: _*)
+    ).flatten*)
   }
 
   val auditWrites: Writes[HealthAppealInformation] = Writes { model =>
-    Json.toJson(model.asInstanceOf[AppealInformation])(AppealInformation.auditWrites).as[JsObject] ++ Json.obj(
+    Json.toJson(model.asInstanceOf[AppealInformation])(using AppealInformation.auditWrites).as[JsObject] ++ Json.obj(
       Seq[Option[(String, JsValueWrapper)]](
         model.startDateOfEvent.map("startDateOfEvent" -> _.toLocalDate),
         model.endDateOfEvent.map("endDateOfEvent" -> _.toLocalDate),
@@ -65,7 +65,7 @@ object HealthAppealInformation {
         Some("eventIsOngoing" -> model.eventOngoing),
         Some("submittedAppealLate" -> model.lateAppeal),
         model.lateAppealReason.map("lateAppealReason" -> _)
-      ).flatten:_*
+      ).flatten*
     )
   }
 }

@@ -35,15 +35,15 @@ class RequiredAnswersJourneyValidator @Inject()(implicit tm: TimeMachine, appCon
 
   case class Incomplete(redirect: Call) extends ValidationResult
 
-  def validateJourney(user: CurrentUserRequestWithAnswers[_], uploadedFileCount: Int): ValidationResult = {
+  def validateJourney(user: CurrentUserRequestWithAnswers[?], uploadedFileCount: Int): ValidationResult = {
     val journey = if (user.is2ndStageAppeal) SecondStageAppealJourney(user, uploadedFileCount) else FirstStageAppealJourney(user, uploadedFileCount)
 
     @scala.annotation.tailrec
     def parseJourney(currentStep: CYAJourneyStep): ValidationResult = currentStep match {
       case End => Complete
-      case q: QuestionPage[_] =>
+      case q: QuestionPage[?] =>
         val reason = user.userAnswers.getAnswer(ReasonableExcusePage)
-        user.userAnswers.getAnswer(q.page)(q.reads) match
+        user.userAnswers.getAnswer(q.page)(using q.reads) match
           case Some(answer) =>
             parseJourney(journey.next(q, answer, reason))
           case None =>

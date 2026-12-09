@@ -21,12 +21,12 @@ import play.api.i18n.Messages
 
 object ViewUtils {
 
-  def titleBuilder(title: String, form: Option[Form[_]] = None)(implicit messages: Messages): String =
+  def titleBuilder(title: String, form: Option[Form[?]] = None)(implicit messages: Messages): String =
     form match {
       case Some(f) if f.hasErrors || f.hasGlobalErrors =>s"${messages("error.title.prefix")} $title - ${messages("service.name")} - ${messages("govuk.suffix")}"
       case _ => s"$title - ${messages("service.name")} - ${messages("govuk.suffix")}"
     }
 
-  def pluralOrSingular(key: String, list: Seq[_]): String =
+  def pluralOrSingular(key: String, list: Seq[?]): String =
     key + (if(list.size == 1) ".singular" else ".plural")
 }

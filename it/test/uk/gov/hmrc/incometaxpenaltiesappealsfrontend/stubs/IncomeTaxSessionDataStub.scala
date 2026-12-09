@@ -27,7 +27,7 @@ trait IncomeTaxSessionDataStub extends WiremockMethods with BaseFixtures{
 
   def stubGetIncomeTaxSessionDataSuccessResponse[T](): Unit =
     when(method = GET, uri = incomeTaxSessionDataUrl)
-      .thenReturn(status = OK, body = sessionData)(SessionData.fmt)
+      .thenReturn(status = OK, body = sessionData)(using SessionData.fmt)
 
 
 

@@ -35,7 +35,7 @@
         govukSummaryList: GovukSummaryList
 )
 
-@(form: Form[_], uploadedFiles: Seq[UploadedFilesViewModel], postAction: Call, mode: Mode)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages, appConfig: AppConfig)
+@(form: Form[?], uploadedFiles: Seq[UploadedFilesViewModel], postAction: Call, mode: Mode)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages, appConfig: AppConfig)
 
 @layout(pageTitle = Some(titleBuilder(messages(pluralOrSingular("uploadCheckAnswers.nonJs.headingAndTitle", uploadedFiles), uploadedFiles.size), Some(form))), isAgent = request.isAgent) {
 

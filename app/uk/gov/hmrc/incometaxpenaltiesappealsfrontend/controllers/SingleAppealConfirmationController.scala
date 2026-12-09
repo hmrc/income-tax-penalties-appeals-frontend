@@ -22,6 +22,7 @@ import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.auth.actions.AuthActions
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.models.NormalMode
 import uk.gov.hmrc.incometaxpenaltiesappealsfrontend.views.html._
+import scala.annotation.unused
 
 import javax.inject.Inject
 
@@ -30,7 +31,7 @@ class SingleAppealConfirmationController @Inject()(singleAppealConfirmationView:
                                                    override val errorHandler: ErrorHandler,
                                                    override val controllerComponents: MessagesControllerComponents) extends BaseUserAnswersController {
 
-  def onPageLoad(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
+  def onPageLoad(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { implicit user =>
 
     user.penaltyData.multiplePenaltiesData match {
       case Some(multiplePenaltiesData) =>
@@ -46,7 +47,7 @@ class SingleAppealConfirmationController @Inject()(singleAppealConfirmationView:
     }
   }
 
-  def submit(isAgent: Boolean, is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { _ =>
+  def submit(isAgent: Boolean, @unused is2ndStageAppeal: Boolean): Action[AnyContent] = authActions.asMTDUserWithUserAnswers(isAgent) { _ =>
     Redirect(controllers.routes.ReasonableExcuseController.onPageLoad(isAgent = isAgent, NormalMode))
   }
 

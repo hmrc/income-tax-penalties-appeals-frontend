@@ -36,7 +36,7 @@ class LateAppealFormSpec extends AnyWordSpec with should.Matchers with GuiceOneA
     s"rendering the form in '${messagesForLanguage.lang.name}'" when {
 
       implicit lazy val messages: Messages = messagesApi.preferred(Seq(Lang(messagesForLanguage.lang.code)))
-      implicit lazy val user: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+      implicit lazy val user: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
 
       for (isAppealingMultipleLPPs <- Seq(true, false)) {
 

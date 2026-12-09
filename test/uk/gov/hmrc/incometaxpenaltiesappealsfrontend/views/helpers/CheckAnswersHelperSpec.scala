@@ -56,7 +56,7 @@ class CheckAnswersHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppP
           .setAnswer(WhenDidEventHappenPage, LocalDate.of(2025, 2, 1))
           .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 2, 2))
 
-        implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(userAnswers)
+        implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(userAnswers)
 
         "show action links == true" should {
 

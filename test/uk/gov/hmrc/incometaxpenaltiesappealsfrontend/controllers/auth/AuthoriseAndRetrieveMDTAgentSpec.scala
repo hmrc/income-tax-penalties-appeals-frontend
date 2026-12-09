@@ -39,13 +39,13 @@ class AuthoriseAndRetrieveMDTAgentSpec extends AnyWordSpec with should.Matchers 
   lazy val errorHandler = app.injector.instanceOf[ErrorHandler]
   val bodyParsers = app.injector.instanceOf[BodyParsers.Default]
 
-  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledAgent[_] => Assertion
-                        ): AuthorisedAndEnrolledAgent[_] => Future[Result] = testRequest => {
+  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledAgent[?] => Assertion
+                        ): AuthorisedAndEnrolledAgent[?] => Future[Result] = testRequest => {
     requestTestCase(testRequest)
     Future.successful(Results.Ok("ALL GOOD"))
   }
 
-  val block: AuthorisedAndEnrolledAgent[_] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
+  val block: AuthorisedAndEnrolledAgent[?] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
 
   val testAction = new AuthoriseAndRetrieveMtdAgent(
     authConnector = mockAuthConnector,
@@ -55,7 +55,7 @@ class AuthoriseAndRetrieveMDTAgentSpec extends AnyWordSpec with should.Matchers 
     mcc = stubMessagesControllerComponents()
   )
 
-  lazy val authorisedAndEnrolledAgent: AuthorisedAndEnrolledAgent[_] = AuthorisedAndEnrolledAgent(sessionData, Some("1"))(FakeRequest())
+  lazy val authorisedAndEnrolledAgent: AuthorisedAndEnrolledAgent[?] = AuthorisedAndEnrolledAgent(sessionData, Some("1"))(FakeRequest())
 
 
   ".apply()" when {

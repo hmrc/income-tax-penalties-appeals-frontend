@@ -32,11 +32,11 @@
         caption: components.PenaltyCaption)
 
 @(
-        form: Form[_],
+        form: Form[?],
         isAgent: Boolean,
         isMultipleAppeal: Boolean,
         mode: Mode
-)(implicit request: CurrentUserRequestWithAnswers[_], messages: Messages)
+)(implicit request: CurrentUserRequestWithAnswers[?], messages: Messages)
 
 @multipleAppeal = {@if(isMultipleAppeal){.multiple}}
 

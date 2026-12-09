@@ -63,7 +63,7 @@ class FeatureSwitchFrontendController @Inject()(featureSwitchService: FeatureSwi
       dateAsString => {
         val timeMachineStringDate = dateAsString.replace("/", "-")
         Try(LocalDate.parse(timeMachineStringDate, timeMachineDateFormatter)).fold(
-          err => {
+          _ => {
             logger.error("[FeatureSwitchController][setFeatureDate] - Invalid time machine date format")
             BadRequest("The date provided is in an invalid format")
           },

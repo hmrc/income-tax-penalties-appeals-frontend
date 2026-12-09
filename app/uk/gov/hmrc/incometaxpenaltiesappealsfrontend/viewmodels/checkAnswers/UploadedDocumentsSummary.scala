@@ -32,7 +32,7 @@ import scala.annotation.tailrec
 
 object UploadedDocumentsSummary extends SummaryListRowHelper {
 
-  def row(uploadedFiles: Seq[UploadJourney], showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[_], messages: Messages): Option[SummaryListRow] =
+  def row(uploadedFiles: Seq[UploadJourney], showActionLinks: Boolean = true)(implicit user: CurrentUserRequestWithAnswers[?], messages: Messages): Option[SummaryListRow] =
     Option.when(uploadedFiles.exists(_.uploadDetails.isDefined) && ReasonableExcusePage.value.contains(Other)) {
       val msgSuffix = if (user.is2ndStageAppeal) ".review" else ""
       summaryListRow(

@@ -60,7 +60,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
             "there's no answer" should {
 
               "return None" in {
-                implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(emptyUserAnswersWithLSP)
+                implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(emptyUserAnswersWithLSP)
                 WhenDidEventEndSummary.row() shouldBe None
               }
             }
@@ -72,7 +72,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
                 if(reason == UnexpectedHospital) {
                   "return None" when {
                     "the HasHospitalStayEndedPage is missing" in {
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 1, 1))
@@ -82,7 +82,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
                     }
 
                     "the HasHospitalStayEndedPage is false" in {
-                      implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                      implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                         emptyUserAnswersWithLSP
                           .setAnswer(ReasonableExcusePage, reason)
                           .setAnswer(HasHospitalStayEndedPage, false)
@@ -98,7 +98,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
 
                   "must output the expected row with a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       getEmptyUserAnswers(reason == UnexpectedHospital)
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 1, 1))
@@ -124,7 +124,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
 
                   "must output the expected row WITHOUT a change link" in {
 
-                    implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                    implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                       getEmptyUserAnswers(reason == UnexpectedHospital)
                         .setAnswer(ReasonableExcusePage, reason)
                         .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 1, 1))
@@ -140,7 +140,7 @@ class WhenDidEventEndSummarySpec extends AnyWordSpec with Matchers with GuiceOne
               } else {
 
                 "return None" in {
-                  implicit val request: CurrentUserRequestWithAnswers[_] = userRequestWithAnswers(
+                  implicit val request: CurrentUserRequestWithAnswers[?] = userRequestWithAnswers(
                     emptyUserAnswersWithLSP
                       .setAnswer(ReasonableExcusePage, reason)
                       .setAnswer(WhenDidEventEndPage, LocalDate.of(2025, 1, 1))
