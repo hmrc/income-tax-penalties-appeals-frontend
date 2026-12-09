@@ -33,7 +33,6 @@
   hmrcStandardPage: HmrcStandardPage,
   hmrcReportTechnicalIssueHelper: HmrcReportTechnicalIssueHelper,
   hmrcTimeoutDialogHelper: HmrcTimeoutDialogHelper,
-  govukPhaseBanner: GovukPhaseBanner,
   govukBackLink: GovukBackLink,
   twoThirdsMainContent: TwoThirdsMainContent,
   fullWidthPageLayout: fullWidthMainContentLayout,
@@ -71,13 +70,11 @@
 }
 
 @beforeContent = {
-    @dateBanner
     @{ request match {
         case req: RequestWithNavBar => req.navBar.getOrElse(Html(""))
         case _ => Html("")
     }}
 
-    @govukPhaseBanner(standardBetaBanner())
     @if(backLinkEnabled) {
        @govukBackLink(BackLink.mimicsBrowserBackButtonViaJavaScript)
     }
@@ -118,6 +115,7 @@
           serviceUrl = Some(appConfig.penaltiesHomePage(isAgent)),
           signOutUrl = Some(uk.gov.hmrc.incometaxpenaltiesappealsfrontend.controllers.routes.ServiceController.logout.url)
       ),
+    banners = Banners(phaseBanner = Some(standardBetaBanner()), additionalBannersBlock = Some(dateBanner)),
     pageTitle = pageTitle,
     isWelshTranslationAvailable = appConfig.welshLanguageSupportEnabled,
     templateOverrides = TemplateOverrides(
